@@ -14,13 +14,13 @@ tags: aigatewaytopten
 
 ## Description
 
-An AI gateway holds the provider keys of a whole organisation and runs with cloud credentials and broad network access. That makes the supply chain of the gateway a high value target: source repository, CI/CD pipeline, package registry releases, container images and the dependencies and plugins it loads.
+An AI gateway holds the provider keys of a whole organization and runs with cloud credentials and broad network access. That makes the supply chain of the gateway a high value target: source repository, CI/CD pipeline, package registry releases, container images and the dependencies and plugins it loads.
 
 Supply Chain Compromise occurs when an attacker inserts malicious code into an artifact that becomes the running gateway. The code runs with the privileges of the gateway before any application control applies. It harvests every credential in the gateway environment.
 
 ## Common Weaknesses
 
-- Gateway installed from a package registry and an image tag without pinning to a verified digest and hash.
+- Gateway packages and images installed by version tag, without a pinned hash and a verified digest.
 - CI/CD pipelines that use mutable third party actions and long lived publishing tokens.
 - Plugins and extensions downloaded at runtime from arbitrary locations.
 - Static provider keys and cloud credentials available in the gateway environment.
@@ -28,7 +28,7 @@ Supply Chain Compromise occurs when an attacker inserts malicious code into an a
 ## Impact
 
 - Theft of every provider key, master key, cloud credential and secret available to the gateway.
-- Persistent access to the AI traffic and connected systems of the organisation.
+- Persistent access to the AI traffic and connected systems of the organization.
 - Compromise of downstream users who install the same artifacts.
 
 ## Is Your Gateway Vulnerable?
@@ -49,7 +49,7 @@ Your gateway is exposed if any of the following is true:
 
 **Harden the pipeline**
 
-- Pin CI actions to full commit SHAs, use short lived OIDC publishing credentials and rotate all pipeline secrets together after every incident.
+- Pin CI actions to full commit SHAs. Use short lived OIDC publishing credentials. Rotate all pipeline secrets together after every incident.
 
 **Reduce what can be stolen**
 
@@ -71,7 +71,7 @@ Each entry links to the public advisory. Severity is the value published in the 
 
 | Product | Advisory | Severity | Summary |
 |---|---|---|---|
-| LiteLLM | [PYSEC-2026-2 (related: CVE-2026-33634 / GHSA-69fq-xp46-6x23)](https://github.com/pypa/advisory-database/tree/main/vulns/litellm/PYSEC-2026-2.yaml) | Critical (CVE-2026-33634) | Malicious LiteLLM releases 1.82.7 and 1.82.8 were published to PyPI. 1.82.7 carried malicious code in `proxy_server.py`. 1.82.8 added a `litellm_init.pth` file that runs on Python startup. The incident is referenced in the Trivy supply chain compromise advisory (CVE-2026-33634), which describes the credential stealing campaign. See also the [LiteLLM security update](https://docs.litellm.ai/blog/security-update-march-2026). |
+| LiteLLM | [PYSEC-2026-2 (related: CVE-2026-33634 / GHSA-69fq-xp46-6x23)](https://github.com/pypa/advisory-database/tree/main/vulns/litellm/PYSEC-2026-2.yaml) | Critical (CVE-2026-33634) | Malicious LiteLLM releases 1.82.7 and 1.82.8 were published to PyPI. 1.82.7 carried malicious code in `proxy_server.py`. 1.82.8 added a `litellm_init.pth` file that runs on Python startup. The Trivy supply chain compromise advisory (CVE-2026-33634) references the incident and describes the credential stealing campaign. See also the [LiteLLM security update](https://docs.litellm.ai/blog/security-update-march-2026). |
 
 ## Related Weaknesses
 

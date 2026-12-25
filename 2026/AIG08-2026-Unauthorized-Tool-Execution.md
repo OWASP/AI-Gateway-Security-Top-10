@@ -10,19 +10,20 @@ tags: aigatewaytopten
 
 > The gateway runs MCP servers, stdio commands and tools that callers were never entitled to, which turns tool brokering into command execution.
 
-**Threat actors:** **P2** (authenticated low privilege user holding a valid key). See [Methodology](methodology.md#threat-actors).
+**Threat actors:** **P1** (unauthenticated network attacker); **P2** (authenticated low privilege user holding a valid key). See [Methodology](methodology.md#threat-actors).
 
 ## Description
 
-Modern gateways broker tool use. They register MCP servers, expose them to keys and teams and relay tool calls from models and agents. Some support the MCP stdio transport, in which the gateway starts a local process from a configured command and arguments.
+Many gateways broker tool use. They register MCP servers, expose them to keys and teams and relay tool calls from models and agents. Some support the MCP stdio transport, in which the gateway starts a local process from a configured command and arguments.
 
-Unauthorized Tool Execution occurs when a caller makes the gateway start processes, connect to MCP servers and invoke tools outside what an administrator approved. Stdio servers are processes on the gateway host, so every path that accepts a stdio configuration from a user without the admin role is remote command execution.
+Unauthorized Tool Execution occurs when a caller makes the gateway start processes, connect to MCP servers and invoke tools outside what an administrator approved. Stdio servers are processes on the gateway host, so every path that accepts a stdio configuration from a user without the admin role gives that user command execution on the gateway host.
 
 ## Common Weaknesses
 
-- Preview, test and creation endpoints that accept a full MCP server configuration including `command`, `args` and `env` from any authenticated user.
+- Preview, test and creation endpoints that accept a full MCP server configuration, including `command`, `args` and `env`, from any authenticated user.
+- MCP server registration that accepts stdio configuration while management authentication is disabled.
 - Tool access checked against the server name and toolset name in the request instead of the grants of the caller.
-- MCP servers that pass requests through without authentication.
+- MCP endpoints on the gateway that relay requests without authenticating the caller.
 - One shared service token used for every caller, which makes the gateway a confused deputy.
 
 ## Impact
@@ -36,20 +37,21 @@ Unauthorized Tool Execution occurs when a caller makes the gateway start process
 Your gateway is exposed if any of the following is true:
 
 - [ ] A route open to users without the admin role accepts stdio configuration.
+- [ ] MCP server registration works without a credential.
 - [ ] A route open to users without the admin role connects to an MCP server the caller supplies.
-- [ ] Tool calls are authorised against what the request names instead of the grants of the key and user.
+- [ ] Tool calls are authorized against what the request names instead of the grants of the key and user.
 - [ ] Downstream tools receive a shared gateway credential instead of the delegated identity of the end user.
 
 ## How to Prevent
 
 **Lock down stdio**
 
-- Disable stdio MCP servers on shared gateways. Where stdio is required, allow only commands from a fixed allowlist that an administrator registers.
+- Disable stdio MCP servers on shared gateways. Where stdio is required, allow only commands from a fixed allowlist that an administrator registers in local configuration.
 - Restrict MCP preview and test endpoints to administrators.
 
-**Authorise every tool call**
+**Authorize every tool call**
 
-- Keep a deny by default allowlist of MCP servers and tools per key, team and user, enforced on every call.
+- Enforce a deny by default allowlist of MCP servers and tools per key, team and user on every call.
 - Pin approved tool schemas by hash and alert on changes.
 
 **Propagate identity**
@@ -74,7 +76,7 @@ Each entry links to the public advisory. Severity is the value published in the 
 |---|---|---|---|
 | LiteLLM | [CVE-2026-42271 / GHSA-v4p8-mg3p-g94g](https://github.com/BerriAI/litellm/security/advisories/GHSA-v4p8-mg3p-g94g) | High | `POST /mcp-rest/test/connection` and `POST /mcp-rest/test/tools/list` accepted stdio `command`, `args` and `env` from any holder of a valid key and spawned the command on the proxy host. |
 | LiteLLM | [CVE-2026-30623 / GHSA-gw7c-8jfv-4mj2](https://github.com/advisories/GHSA-gw7c-8jfv-4mj2) | Critical | MCP server creation accepted arbitrary `command` and `args` values in JSON configuration and executed them on the host without validation. |
-| Bifrost | [GHSA-86gf-xh3g-rvxq](https://github.com/maximhq/bifrost/security/advisories/GHSA-86gf-xh3g-rvxq) | Critical | Bifrost MCP stdio remote code execution. |
+| Bifrost | [GHSA-86gf-xh3g-rvxq](https://github.com/maximhq/bifrost/security/advisories/GHSA-86gf-xh3g-rvxq) | Critical | With management authentication disabled, which is the documented default, `POST /api/mcp/client` treated every caller as a local administrator. An unauthenticated caller could register a stdio MCP client and run any command in the gateway container. |
 
 ## Related Weaknesses
 

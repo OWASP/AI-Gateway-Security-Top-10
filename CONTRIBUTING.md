@@ -13,7 +13,7 @@ Thank you for helping improve this project. All contributors are credited in [ta
 
 1. Every precedent links to a **public** advisory. Accepted sources are vendor advisories, GitHub Security Advisories, CVE records and PYSEC entries.
 2. State the product, identifier and severity exactly as published. Do not infer severity.
-3. Summarise only behaviour the advisory describes. Do not add impact the advisory does not state.
+3. Summarize only behavior the advisory describes. Do not add impact the advisory does not state.
 4. Do not submit undisclosed vulnerabilities. Report them to the vendor first.
 
 ## Style
@@ -22,6 +22,7 @@ Thank you for helping improve this project. All contributors are credited in [ta
 - Keep the section order used by existing risk pages.
 - Write in plain, precise English with short sentences and concrete examples.
 - Write certain statements. Avoid hedging words.
+- Use American English spelling.
 - Link CWEs to cwe.mitre.org and advisories to their canonical page.
 
 ## Process

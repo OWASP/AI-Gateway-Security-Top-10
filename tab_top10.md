@@ -10,7 +10,7 @@ tags: aigatewaytopten
 
 ### [AIG01:2026 Sensitive Data Leakage](2026/AIG01-2026-Sensitive-Data-Leakage)
 
-Sensitive Data Leakage occurs when provider keys, master keys, virtual keys, PII and prompts held by the gateway reach a party that should not have them. It happens through four paths. Injection exposes the gateway database. Logs and spend records keep raw headers and keys. Error messages return internal values. Request fields make the gateway send stored credentials to a destination the caller chooses.
+Sensitive Data Leakage occurs when provider keys, master keys, virtual keys, PII and prompts held by the gateway reach a party that should not have them. It happens through five paths. Injection exposes the gateway database. Logs and spend records keep raw headers and keys. Error messages return internal values. Request fields make the gateway send stored credentials to a destination the caller chooses. Caching and fallback routing send prompts to models and providers outside the approved data boundary.
 
 ### [AIG02:2026 Control Plane Exposure](2026/AIG02-2026-Control-Plane-Exposure)
 
@@ -22,7 +22,7 @@ Model Authorization Bypass occurs when a caller uses models, upstream credential
 
 ### [AIG04:2026 Parameter Path Injection](2026/AIG04-2026-Parameter-Path-Injection)
 
-Parameter Path Injection occurs when a caller places attacker values in request fields that carry file paths, credential objects and templates, for example `gcs_path_service_account: /proc/self/environ`. The gateway passes these fields to provider SDKs, credential loaders and template engines that treat them as trusted configuration. That code reads local files and executes commands inside the gateway. Blocking known field names does not stop it, because SDKs accept the same field under other names and inside nested objects.
+Parameter Path Injection occurs when a caller places attacker controlled values in request fields that carry file paths, credential objects and templates, for example `gcs_path_service_account: /proc/self/environ`. The gateway passes these fields to provider SDKs, credential loaders and template engines that treat them as trusted configuration. That code then reads local files and runs commands inside the gateway. Blocking known field names does not stop it, because SDKs accept the same field under other names and inside nested objects.
 
 ### [AIG05:2026 Gateway Server Side Request Forgery](2026/AIG05-2026-Gateway-SSRF)
 
@@ -30,7 +30,7 @@ Gateway SSRF occurs when a caller makes the gateway send a request to a destinat
 
 ### [AIG06:2026 Guardrail Bypass](2026/AIG06-2026-Guardrail-Bypass)
 
-Guardrail Bypass occurs when the safety and policy guardrails of a gateway fail to apply. It happens in three cases. A caller opts out of a guardrail that the administrator enabled by default. The gateway misreads the verdict of a moderation integration. Custom guardrail code escapes its sandbox and runs commands inside the gateway process.
+Guardrail Bypass occurs when the safety and policy guardrails of a gateway fail to apply. It happens in four cases. A caller opts out of a guardrail that the administrator enabled by default. The gateway misreads the verdict of a moderation integration. The gateway passes requests unchecked when a guardrail times out and when it samples traffic. Custom guardrail code escapes its sandbox and runs commands inside the gateway process.
 
 ### [AIG07:2026 Cache Key Collision](2026/AIG07-2026-Cache-Key-Collision)
 
@@ -42,7 +42,7 @@ Unauthorized Tool Execution occurs when a caller makes the gateway start process
 
 ### [AIG09:2026 Unbounded Token Consumption](2026/AIG09-2026-Unbounded-Consumption)
 
-Unbounded Token Consumption occurs when a caller uses more provider capacity and budget than their allowance. Four weaknesses cause it. Quota updates race each other and erase deductions. Billing on quantities the user controls overflows into negative charges. Spend values come from request metadata. Code that the user influences runs without CPU and memory limits.
+Unbounded Token Consumption occurs when a caller uses more provider capacity and budget than their allowance. Five weaknesses cause it. Quota updates race each other and erase deductions. Billing on quantities the user controls overflows into negative charges. Spend values come from request metadata. Inference routes accept requests without a key. Code that the user influences runs without CPU and memory limits.
 
 ### [AIG10:2026 Supply Chain Compromise](2026/AIG10-2026-Supply-Chain-Compromise)
 

@@ -8,22 +8,25 @@ tags: aigatewaytopten
 
 # AIG06:2026 Guardrail Bypass
 
-> Opt outs, misread verdicts and custom code sandboxes let callers skip guardrails and turn them into an execution surface.
+> Opt outs, misread verdicts, fail open timeouts and weak custom code sandboxes let callers skip guardrails and turn them into an execution surface.
 
 **Threat actors:** **P2** (authenticated low privilege user holding a valid key). See [Methodology](methodology.md#threat-actors).
 
 ## Description
 
-Gateways enforce content safety, prompt injection filtering, PII detection and organisational policy because every request passes through them. Guardrails run as built in filters, third party moderation integrations and custom code that operators upload.
+Gateways enforce content safety, prompt injection filtering, PII detection and organizational policy because every request passes through them. Guardrails run as built in filters, third party moderation integrations and custom code that operators upload.
 
-Guardrail Bypass occurs in three cases. A caller avoids a guardrail that applies to them. The gateway misreads the verdict of a guardrail. The guardrail mechanism executes untrusted code inside the gateway process.
+Guardrail Bypass occurs in four cases. A caller avoids a guardrail that applies to them. The gateway misreads the verdict of a guardrail. The gateway passes requests unchecked when a guardrail times out and when it samples traffic. The guardrail mechanism runs untrusted code inside the gateway process.
 
 ## Common Weaknesses
 
 - Per key and per request flags that let users without the admin role opt out of guardrails enabled by default.
 - Integration code that ignores a flagged verdict under certain configurations.
 - Custom guardrail code executed in process inside a custom Python sandbox.
-- Guardrails that inspect only the first message of a request and skip streamed responses.
+- Guardrails that inspect only the first message of a conversation.
+- Guardrails that skip streamed responses.
+- Guardrails that pass the request on when the guardrail provider times out (fail open).
+- Sampling rates below 100 percent, which leave a share of requests unchecked.
 
 ## Impact
 
@@ -38,18 +41,21 @@ Your gateway is exposed if any of the following is true:
 - [ ] A setting that users without the admin role control disables a guardrail that the administrator enabled by default.
 - [ ] Guardrail integrations are not tested against the actual verdict format of the provider for every threshold configuration.
 - [ ] Custom guardrail code runs in the gateway process with access to its environment.
-- [ ] Streaming responses, tool outputs and all messages of a conversation do not pass through the same guardrails.
+- [ ] Streaming responses, tool outputs and later messages of a conversation skip guardrails that apply to the first message.
+- [ ] A guardrail provider timeout lets the request reach the model.
+- [ ] Guardrails check less than 100 percent of requests on routes that carry sensitive data.
 
 ## How to Prevent
 
 **Make policy mandatory**
 
-- Allow only administrators to disable and scope guardrails. Ignore opt out fields from keys and requests.
+- Allow only administrators to disable guardrails and change their scope. Ignore opt out fields from keys and requests.
 - Lock system prompts injected by the gateway so callers cannot override them.
 
 **Fail closed on verdicts**
 
-- Treat every flagged, unknown and error verdict as a block. Test every integration against each threshold configuration.
+- Treat every flagged, unknown, error and timeout verdict as a block. Test every integration against each threshold configuration.
+- Check every request on routes that carry sensitive data. Do not sample them.
 
 **Isolate custom code**
 
@@ -59,7 +65,7 @@ Your gateway is exposed if any of the following is true:
 
 ### Scenario 1: Self service opt out
 
-A user discovers that their key accepts a field listing global guardrails to skip and adds the PII filter of the organisation to it. Requests with customer data now reach the model unfiltered.
+A user discovers that their key accepts a field listing global guardrails to skip. They add the PII filter of the organization to it. Requests with customer data now reach the model unfiltered.
 
 ### Scenario 2: Sandbox escape through a custom guardrail
 

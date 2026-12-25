@@ -6,9 +6,9 @@ The ten most critical security risks in AI gateways and LLM proxies, each backed
 
 ## Why
 
-AI gateways, also called LLM proxies and LLM routers, sit between applications and model providers. A single gateway holds the upstream API keys of every team, issues virtual keys, routes requests across providers and models, enforces budgets and guardrails, caches responses, logs prompts and completions and brokers tool calls to MCP servers.
+AI gateways, also called LLM proxies and LLM routers, sit between applications and model providers. A single gateway holds the upstream API keys of every team, issues virtual keys, routes requests across providers and models, enforces budgets and guardrails, caches responses and logs prompts and completions. Many gateways also broker tool calls to MCP servers.
 
-That concentration of credentials, traffic and policy makes the gateway one of the most valuable targets in an AI stack. In 2026 open source and commercial gateways published a steady stream of security advisories: SQL injection in key verification, control plane endpoints without role checks, SSRF through request parameters, cache keys that leak identities across tenants, MCP stdio command execution and a supply chain compromise of a widely used gateway package.
+That concentration of credentials, traffic and policy makes the gateway one of the most valuable targets in an AI stack. Through 2025 and 2026, open source and commercial gateways published a steady stream of security advisories: SQL injection in key verification, control plane endpoints without role checks, SSRF through request parameters, cache keys that leak identities across tenants, MCP stdio command execution and a supply chain compromise of a widely used gateway package.
 
 The OWASP AI Gateway Security Top 10 identifies the ten most critical risk categories specific to AI gateways. Every category is grounded in publicly disclosed vulnerabilities. Every page gives builders, defenders and testers a concrete checklist, prevention guidance and example attack scenarios.
 
@@ -23,7 +23,7 @@ The OWASP AI Gateway Security Top 10 identifies the ten most critical risk categ
 | AIG05 | [Gateway Server Side Request Forgery](2026/AIG05-2026-Gateway-SSRF.md) | P1, P2 |
 | AIG06 | [Guardrail Bypass](2026/AIG06-2026-Guardrail-Bypass.md) | P2 |
 | AIG07 | [Cache Key Collision](2026/AIG07-2026-Cache-Key-Collision.md) | P1, P2 |
-| AIG08 | [Unauthorized Tool Execution](2026/AIG08-2026-Unauthorized-Tool-Execution.md) | P2 |
+| AIG08 | [Unauthorized Tool Execution](2026/AIG08-2026-Unauthorized-Tool-Execution.md) | P1, P2 |
 | AIG09 | [Unbounded Token Consumption](2026/AIG09-2026-Unbounded-Consumption.md) | P1, P2 |
 | AIG10 | [Supply Chain Compromise](2026/AIG10-2026-Supply-Chain-Compromise.md) | P0 |
 
@@ -44,7 +44,7 @@ AI-Gateway-Security-Top-10/
 ├── assets/images/
 ├── CONTRIBUTING.md
 ├── SECURITY.md
-└── LICENSE.md             # CC BY-SA 4.0
+└── LICENSE.md               # CC BY-SA 4.0
 ```
 
 ## Each Risk Page Contains

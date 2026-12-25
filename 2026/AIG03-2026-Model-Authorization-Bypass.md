@@ -8,7 +8,7 @@ tags: aigatewaytopten
 
 # AIG03:2026 Model Authorization Bypass
 
-> Callers reach models, credentials and outputs of other tenants that they were never granted, through aliases, token issuers and unscoped task IDs.
+> Callers reach models, upstream credentials and outputs that they were never granted, through model aliases, token issuers and task IDs without owner checks.
 
 **Threat actors:** **P2** (authenticated low privilege user holding a valid key). See [Methodology](methodology.md#threat-actors).
 
@@ -20,10 +20,10 @@ Model Authorization Bypass occurs in two cases. The gateway checks the identifie
 
 ## Common Weaknesses
 
-- Permission checks run against the alias the caller sent while routing uses the resolved model.
-- A field that the key holder controls overrides the model list of the key.
-- Asynchronous task, file and batch endpoints look up objects by ID without checking the owner.
-- The gateway trusts OAuth and JWT issuers configured by the caller, which lets the caller mint identities for other users.
+- Permission checks that run against the alias the caller sent while routing uses the resolved model.
+- A field that the key holder controls and that overrides the model list of the key.
+- Asynchronous task, file and batch endpoints that look up objects by ID without checking the owner.
+- Trust in OAuth and JWT issuers that the caller configured, which lets the caller mint identities for other users.
 
 ## Impact
 
@@ -35,25 +35,25 @@ Model Authorization Bypass occurs in two cases. The gateway checks the identifie
 
 Your gateway is exposed if any of the following is true:
 
-- [ ] Authorisation runs on the model name in the request instead of the canonical model and deployment after alias resolution.
+- [ ] Authorization runs on the model name in the request instead of the canonical model and deployment after alias resolution.
 - [ ] Lookups for tasks, batches, files and generations use only the object ID.
-- [ ] A per key setting that a user without the admin role edits changes which models the key calls.
+- [ ] A user without the admin role edits a setting on their own key that changes which models the key reaches.
 - [ ] A user configures which token issuers the gateway trusts for resources they create.
 
 ## How to Prevent
 
-**Authorise after resolution**
+**Authorize after resolution**
 
 - Resolve aliases, wildcards and fallbacks to canonical model and deployment IDs. Then check the grant of the caller against every model in the chain.
 - Treat key model lists and team model lists as admin only fields.
 
 **Scope every object**
 
-- Include the owner (user, team, tenant) in every lookup for asynchronous objects and return 404 for objects the caller does not own.
+- Include the owner (user, team, tenant) in every lookup for asynchronous objects. Return 404 for objects the caller does not own.
 
 **Control identity sources**
 
-- Accept only OAuth and JWT issuers approved by an administrator and bind every identity to the issuer that minted it.
+- Accept only OAuth and JWT issuers approved by an administrator. Bind every identity to the issuer that minted it.
 
 ## Example Attack Scenarios
 
@@ -71,7 +71,7 @@ Each entry links to the public advisory. Severity is the value published in the 
 
 | Product | Advisory | Severity | Summary |
 |---|---|---|---|
-| IBM ContextForge MCP Gateway | [CVE-2026-130568 / GHSA-vhqp-wm33-5gxm](https://github.com/advisories/GHSA-vhqp-wm33-5gxm) | High | Improper validation of the OAuth token issuers a virtual server trusts. An authenticated user could impersonate other users including the platform administrator, run administrative operations and use the stored upstream credentials of another user. |
+| IBM ContextForge MCP Gateway | [CVE-2026-130568 / GHSA-vhqp-wm33-5gxm](https://github.com/advisories/GHSA-vhqp-wm33-5gxm) | High | Improper validation of the OAuth token issuers a virtual server trusts. An authenticated user could impersonate other users, including the platform administrator, run administrative operations and use the stored upstream credentials of another user. |
 | New API | [CVE-2026-30886 / GHSA-f35r-v9x5-r8mc](https://github.com/advisories/GHSA-f35r-v9x5-r8mc) | Medium | IDOR in `GET /v1/videos/:task_id/content`. The handler fetched tasks by `task_id` alone, so any authenticated user could download the generated video of another user. |
 | LiteLLM | [GHSA-jq5f-ffpw-xj7v](https://github.com/BerriAI/litellm/security/advisories/GHSA-jq5f-ffpw-xj7v) | Medium | Users without the admin role could bypass the model list of a key by setting the config field of the key. |
 | LiteLLM | [CVE-2026-136538 / GHSA-mgxv-x66r-gh74](https://github.com/advisories/GHSA-mgxv-x66r-gh74) | Medium (unreviewed) | Incorrect authorization in the handling of virtual key model aliases let an authenticated user reach resources protected from them (ZDI-26-1083). |

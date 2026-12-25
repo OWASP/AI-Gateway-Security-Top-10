@@ -8,7 +8,7 @@ tags: aigatewaytopten
 
 # AIG02:2026 Control Plane Exposure
 
-> Admin APIs and dashboards reachable from inference traffic, missing role checks and admin UI XSS give an attacker control of the gateway.
+> Admin APIs and dashboards reachable from inference traffic, missing role checks and XSS in the admin UI give an attacker control of the gateway.
 
 **Threat actors:** **P1** (unauthenticated network attacker); **P2** (authenticated low privilege user holding a valid key). See [Methodology](methodology.md#threat-actors).
 
@@ -20,13 +20,16 @@ Control Plane Exposure occurs in three cases. Administrative APIs and management
 
 ## Common Weaknesses
 
-- Management routes such as configuration update, user management and plugin registration that check for a valid key without checking the administrator role.
+- Management authentication that is disabled by default, which treats every caller as an administrator.
+- Management routes, such as configuration update, user management and plugin registration, that check for a valid key without checking the administrator role.
 - Self service update endpoints that accept the `user_role` field from the user.
 - Key creation that stores the requested routes without checking them against the permissions of the creator.
 - Authentication checks that derive the route from the `Host` header instead of the dispatched path.
 - Admin UI, API documentation and management endpoints served on the same listener as inference.
-- Admin UI pages that place external values such as identity provider claims and MCP server metadata into HTML and script without output encoding.
+- Admin UI pages that place external values, such as identity provider claims, MCP server metadata and model output, into HTML and script without output encoding.
 - Configuration endpoints that set environment variables, file paths and code hooks.
+- Cross origin resource sharing (CORS) on management APIs that reflects any `Origin` and allows credentials.
+- Virtual keys and sessions that stay valid after the identity provider removes their owner.
 
 ## Impact
 
@@ -38,32 +41,38 @@ Control Plane Exposure occurs in three cases. Administrative APIs and management
 
 Your gateway is exposed if any of the following is true:
 
-- [ ] A virtual key issued for inference successfully calls a route under `/config`, `/user`, `/team`, `/key` and `/admins`.
+- [ ] Management APIs answer requests that carry no credential.
+- [ ] A virtual key issued for inference calls any management route, such as `/config`, `/user`, `/team`, `/key` and `/admins`.
 - [ ] Role checks are written per handler instead of a deny by default policy on the whole management route group.
-- [ ] The admin UI and management API are reachable from the network path of application traffic.
+- [ ] The admin UI and management API are reachable from the same network as application traffic.
 - [ ] A user changes their own role through a self service endpoint.
 - [ ] A key created by a user grants routes the user does not hold.
 - [ ] A delegated administrator creates an administrator with broader rights.
-- [ ] The admin UI renders values from identity providers and MCP servers without output encoding.
+- [ ] The admin UI renders values from identity providers, MCP servers and models without output encoding.
+- [ ] Management APIs reflect the request `Origin` in `Access-Control-Allow-Origin` and allow credentials.
+- [ ] Virtual keys and sessions of a removed user still authenticate.
 
 ## How to Prevent
 
 **Separate the planes**
 
 - Serve management APIs and the admin UI on a separate listener that only a private network reaches.
+- Enable management authentication by default. Refuse to start a network reachable management listener without it.
 - Require SSO with MFA for every management user. Require mTLS for management API automation.
 
-**Authorise by default**
+**Authorize by default**
 
 - Apply a deny by default role policy to the whole management route group and open individual routes explicitly.
 - Allowlist the fields each self service endpoint accepts. Never accept role fields from the user.
 - Limit every grant (key routes, roles, administrator creation) to the scope of the granting user.
-- Authorise on the dispatched route path and validate the `Host` header against an allowlist.
+- Authorize on the dispatched route path and validate the `Host` header against an allowlist.
+- Use SCIM deprovisioning to revoke the virtual keys and sessions of a user as soon as the identity provider removes the user.
 
 **Harden the admin UI**
 
-- Encode every external value for its HTML, script and URL context. Enforce a strict Content Security Policy and set session cookies `HttpOnly` and `SameSite`.
-- Open only `https` URLs from the dashboard.
+- Encode every external value for its HTML, script and URL context. Enforce a strict Content Security Policy. Set session cookies `HttpOnly`, `Secure` and `SameSite`.
+- Render links from external values only when they use `https`. Block `javascript:` URLs.
+- Allow only named admin origins in CORS. Never reflect the request `Origin` and never use `*` on management APIs.
 
 **Limit what configuration can do**
 
@@ -91,13 +100,14 @@ Each entry links to the public advisory. Severity is the value published in the 
 | Product | Advisory | Severity | Summary |
 |---|---|---|---|
 | LiteLLM | [CVE-2026-35029 / GHSA-53mr-6c8q-9789](https://github.com/BerriAI/litellm/security/advisories/GHSA-53mr-6c8q-9789) | High | `/config/update` did not enforce the admin role. Any authenticated user could modify configuration and environment variables, register pass through handlers pointing to attacker code (remote code execution), read server files and take over privileged accounts. |
-| LiteLLM | [CVE-2026-49468 / GHSA-4xpc-pv4p-pm3w](https://github.com/advisories/GHSA-4xpc-pv4p-pm3w) | Critical | The authentication layer derived the route from a URL rebuilt from the `Host` header. A crafted `Host` made it evaluate a different route than the one dispatched and gave unauthenticated access to protected management routes. Deployments behind a layer that validates `Host` were not affected. |
+| LiteLLM | [CVE-2026-49468 / GHSA-4xpc-pv4p-pm3w](https://github.com/advisories/GHSA-4xpc-pv4p-pm3w) | Critical | The authentication layer derived the route from a URL rebuilt from the `Host` header. A crafted `Host` made it evaluate a different route than the one dispatched. This gave unauthenticated access to protected management routes. Deployments behind a layer that validates `Host` were not affected. |
 | LiteLLM | [CVE-2026-47102 / GHSA-wpfp-gwwc-vwq6](https://github.com/advisories/GHSA-wpfp-gwwc-vwq6) | High | `/user/update` limited users to their own account without limiting the fields they change. A user could set their own `user_role` to `proxy_admin`. |
 | LiteLLM | [CVE-2026-47101 / GHSA-qrc4-49gv-mv9m](https://github.com/advisories/GHSA-qrc4-49gv-mv9m) | High | An `internal_user` could create a key whose `allowed_routes` included admin only routes, because the field was not checked against the permissions of the creator. This escalated the user to `proxy_admin`. |
 | LiteLLM | [GHSA-pr9m-xfj5-j534](https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534) | Critical | Unauthenticated path to the spend log query injection of GHSA-w3rf-r5cc-8jcg. A request that failed authentication could create a `proxy_admin` user. |
-| LiteLLM | [CVE-2026-136539 / GHSA-hq8p-44jw-2jhm](https://github.com/advisories/GHSA-hq8p-44jw-2jhm) | High (unreviewed) | Code supplied through `pass_through_endpoints` configuration ran through module import without validation. High privileges are required. |
-| LiteLLM | [GHSA-hhww-mrg2-969h](https://github.com/BerriAI/litellm/security/advisories/GHSA-hhww-mrg2-969h) | Medium | `/sso/debug/callback` placed identity provider fields into an inline `<script>` block with `json.dumps`, which does not escape `</script>`. The route needed no authentication. A callback URL sent to a logged in admin ran attacker JavaScript in the proxy origin, up to full admin account takeover. |
-| Kong Gateway Enterprise / Kong AI Gateway | [CVE-2026-125019 / GHSA-2wxh-3x34-mphr](https://github.com/advisories/GHSA-2wxh-3x34-mphr) | High | Improper privilege management in the Admins API. A delegated administrator without super admin rights and with write access to `/admins` could obtain full Admin API access when RBAC is enforced. |
+| LiteLLM | [CVE-2026-136539 / GHSA-hq8p-44jw-2jhm](https://github.com/advisories/GHSA-hq8p-44jw-2jhm) | High (unreviewed) | Code supplied through `pass_through_endpoints` configuration ran through module import without validation. The attack requires high privileges. |
+| LiteLLM | [GHSA-hhww-mrg2-969h](https://github.com/BerriAI/litellm/security/advisories/GHSA-hhww-mrg2-969h) | Medium | `/sso/debug/callback` placed identity provider fields into an inline `<script>` block with `json.dumps`, which does not escape `</script>`. The route needed no authentication. A callback URL sent to a logged in admin ran attacker JavaScript in the proxy origin. The impact reaches full admin account takeover. |
+| New API | [CVE-2026-25802 / GHSA-299v-8pq9-5gjq](https://github.com/advisories/GHSA-299v-8pq9-5gjq) | High | The playground rendered model generated HTML with `dangerouslySetInnerHTML`. A `<script>` tag in model output ran in the browser of the user viewing the playground. The chat record was stored, so the script ran again each time the page was opened. |
+| Kong Gateway Enterprise / Kong AI Gateway | [CVE-2026-125019 / GHSA-2wxh-3x34-mphr](https://github.com/advisories/GHSA-2wxh-3x34-mphr) | High | Improper privilege management in the Admins API. With RBAC enforced, a delegated administrator without super admin rights and with write access to `/admins` could obtain full Admin API access. |
 
 ## Related Weaknesses
 

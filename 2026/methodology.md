@@ -18,9 +18,11 @@ Risks that belong to the model itself, such as jailbreaks of model alignment, ar
 
 | Tier | Attacker | Access |
 |---|---|---|
-| P0 | Supply chain attacker | Write access to a source repository, CI/CD pipeline, package registry, image registry and plugin source used by the gateway |
+| P0 | Supply chain attacker | Write access to at least one of: the source repository, the CI/CD pipeline, the package registry, the image registry, a plugin source used by the gateway |
 | P1 | Unauthenticated network attacker | Network reach to a gateway listener without a valid credential |
-| P2 | Authenticated low privilege user | A valid credential with low privilege, such as a virtual key, a viewer role and an internal user role |
+| P2 | Authenticated low privilege user | A valid low privilege credential, for example a virtual key, a viewer role, an internal user role |
+
+A risk is tagged with every tier that its precedents and scenarios show. A precedent that needs higher privilege, such as an administrator credential, states this in its summary.
 
 ## Selection Criteria
 
@@ -34,9 +36,10 @@ The 2026 draft was built from published security advisories, read on 2026-12-25 
 
 - [BerriAI/litellm](https://github.com/BerriAI/litellm/security) repository advisories (60 published).
 - [maximhq/bifrost](https://github.com/maximhq/bifrost/security) repository advisories (7 published).
-- [GitHub Advisory Database](https://github.com/advisories) entries for LiteLLM, Kong Gateway Enterprise and Kong AI Gateway, MLflow AI Gateway, IBM ContextForge MCP Gateway and New API.
+- [GitHub Advisory Database](https://github.com/advisories) entries for LiteLLM, Kong Gateway Enterprise and Kong AI Gateway, MLflow AI Gateway, IBM ContextForge MCP Gateway, New API and GitLab AI Gateway.
+- [GitLab AI Gateway patch releases](https://docs.gitlab.com/releases/patches/).
 
-Every precedent cited on a risk page was checked against its advisory: identifier, affected product, severity and the behaviour described. Severity marked unreviewed comes from an advisory that GitHub has not reviewed.
+Every precedent cited on a risk page was checked against its advisory: identifier, affected product, severity and the behavior described. Severity marked unreviewed comes from an advisory that GitHub has not reviewed.
 
 ## Ranking
 

@@ -8,7 +8,7 @@ tags: aigatewaytopten
 
 # AIG07:2026 Cache Key Collision
 
-> Session, identity and response cache keys built wrongly give one caller the identity and cached responses of another.
+> Cache keys that leave out part of the caller identity give one caller the identity and cached responses of another.
 
 **Threat actors:** **P1** (unauthenticated network attacker); **P2** (authenticated low privilege user holding a valid key). See [Methodology](methodology.md#threat-actors).
 
@@ -36,18 +36,19 @@ Cache Key Collision occurs when two different callers produce the same cache key
 Your gateway is exposed if any of the following is true:
 
 - [ ] An identity cache uses a substring of a credential as its key.
-- [ ] Response cache keys leave out the tenant, team, user and permission scope that shaped the response.
-- [ ] Caches are shared between hosts, tenants and environments.
+- [ ] Response cache keys leave out any of: tenant, team, user, permission scope.
+- [ ] One cache serves several hosts, tenants and environments without including them in its key.
 
 ## How to Prevent
 
 **Key on full identity**
 
-- Use a SHA-256 hash of the full token as the identity cache key and keep cache lifetimes shorter than token lifetimes.
+- Use a SHA-256 hash of the full token as the identity cache key. Keep cache lifetimes shorter than token lifetimes.
 
 **Partition response caches**
 
 - Include tenant, team, user, host and permission scope in every response and semantic cache key. Make sharing across tenants an explicit opt in.
+- Set a semantic similarity threshold that rejects unrelated prompts. Test it with prompts that are close in wording but different in meaning.
 
 **Test for collisions**
 

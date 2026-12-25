@@ -14,13 +14,13 @@ tags: aigatewaytopten
 
 ## Description
 
-Making outbound HTTP requests is the core function of an AI gateway. It calls provider APIs, fetches images and documents referenced in prompts, downloads generated media, delivers webhooks and connects to MCP servers. Each of these takes a URL that a caller controls directly through the request and indirectly through content the gateway reads.
+Making outbound HTTP requests is the core function of an AI gateway. It calls provider APIs, fetches images and documents referenced in prompts, downloads generated media, delivers webhooks and connects to MCP servers. A caller controls many of these URLs, directly in the request and indirectly through content the gateway reads.
 
 Gateway SSRF occurs when a caller makes the gateway send a request to a destination of their choosing, such as `169.254.169.254`, `127.0.0.1` and internal services. The gateway runs with cloud credentials and broad network reach, so SSRF from a gateway leads to credential theft and lateral movement.
 
 ## Common Weaknesses
 
-- Endpoint overrides such as `api_base`, `base_url` and provider host fields accepted from the request body, including nested objects that bypass top level checks.
+- Endpoint overrides, such as `api_base`, `base_url` and provider host fields, accepted from the request body, including nested objects that bypass top level checks.
 - URL fetchers for images, files and generated media that do not validate the resolved IP address.
 - Hostname checks that skip DNS resolution.
 - Checks done at validation time without a second check at connection time (DNS rebinding).
@@ -48,7 +48,7 @@ Your gateway is exposed if any of the following is true:
 
 **Remove client control of destinations**
 
-- Take provider endpoints only from administrator configuration and reject endpoint fields in client requests.
+- Take provider endpoints only from administrator configuration. Reject endpoint fields in client requests.
 - Set the OAuth endpoints of MCP servers explicitly instead of taking them from discovery.
 
 **Validate at the socket**
@@ -59,7 +59,7 @@ Your gateway is exposed if any of the following is true:
 **Constrain the network**
 
 - Enforce egress allowlists to approved provider domains at the network layer.
-- Require IMDSv2 and block metadata access from gateway workloads that do not need it.
+- Require IMDSv2 on AWS. Block metadata access from gateway workloads that do not need it.
 
 ## Example Attack Scenarios
 
