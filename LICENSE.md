@@ -1,8 +1,8 @@
 # License
 
-The OWASP AI Gateway Security Top 10 is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
+The OWASP AI Gateway Top 10 is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
 
-Copyright © 2026 the OWASP AI Gateway Security Top 10 project leaders and contributors.
+Copyright © 2026 the OWASP AI Gateway Top 10 project leaders and contributors.
 
 ## You are free to
 

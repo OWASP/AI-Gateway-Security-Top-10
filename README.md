@@ -1,4 +1,11 @@
-# OWASP AI Gateway Security Top 10
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/images/owasp-ai-gateway-top10-logo-dark.svg">
+    <img src="assets/images/owasp-ai-gateway-top10-logo.svg" alt="OWASP AI Gateway Top 10" width="640">
+  </picture>
+</p>
+
+# OWASP AI Gateway Top 10
 
 The ten most critical security risks in AI gateways and LLM proxies, each backed by real world vulnerabilities.
 
@@ -10,7 +17,7 @@ AI gateways, also called LLM proxies and LLM routers, sit between applications a
 
 That concentration of credentials, traffic and policy makes the gateway one of the most valuable targets in an AI stack. Through 2025 and 2026, open source and commercial gateways published a steady stream of security advisories: SQL injection in key verification, control plane endpoints without role checks, SSRF through request parameters, cache keys that leak identities across tenants, MCP stdio command execution and a supply chain compromise of a widely used gateway package.
 
-The OWASP AI Gateway Security Top 10 identifies the ten most critical risk categories specific to AI gateways. Every category is grounded in publicly disclosed vulnerabilities. Every page gives builders, defenders and testers a concrete checklist, prevention guidance and example attack scenarios.
+The OWASP AI Gateway Top 10 identifies the ten most critical risk categories specific to AI gateways. Every category is grounded in publicly disclosed vulnerabilities. Every page gives builders, defenders and testers a concrete checklist, prevention guidance and example attack scenarios.
 
 ## The List (2026)
 

@@ -1,7 +1,7 @@
 ---
 
 layout: col-sidebar
-title: OWASP AI Gateway Security Top 10
+title: OWASP AI Gateway Top 10
 tags: aigatewaytopten
 level: 2
 type: documentation
@@ -9,13 +9,13 @@ pitch: The ten most critical security risks in AI gateways and LLM proxies, each
 
 ---
 
-## About the AI Gateway Security Top 10
+## About the AI Gateway Top 10
 
 AI gateways, also called LLM proxies and LLM routers, sit between applications and model providers. A single gateway holds the upstream API keys of every team, issues virtual keys, routes requests across providers and models, enforces budgets and guardrails, caches responses and logs prompts and completions. Many gateways also broker tool calls to MCP servers.
 
 That concentration of credentials, traffic and policy makes the gateway one of the most valuable targets in an AI stack. Through 2025 and 2026, open source and commercial gateways published a steady stream of security advisories: SQL injection in key verification, control plane endpoints without role checks, SSRF through request parameters, cache keys that leak identities across tenants, MCP stdio command execution and a supply chain compromise of a widely used gateway package.
 
-The OWASP AI Gateway Security Top 10 identifies the ten most critical risk categories specific to AI gateways. Every category is grounded in publicly disclosed vulnerabilities. Every page gives builders, defenders and testers a concrete checklist, prevention guidance and example attack scenarios.
+The OWASP AI Gateway Top 10 identifies the ten most critical risk categories specific to AI gateways. Every category is grounded in publicly disclosed vulnerabilities. Every page gives builders, defenders and testers a concrete checklist, prevention guidance and example attack scenarios.
 
 ## Who This Is For
 
@@ -67,7 +67,7 @@ Contributions are welcome. Read the [contribution guidelines](https://github.com
 
 ## Licensing
 
-The OWASP AI Gateway Security Top 10 is licensed under the [Creative Commons Attribution ShareAlike 4.0 International License (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/). See [LICENSE.md](https://github.com/OWASP/AI-Gateway-Security-Top-10/blob/main/LICENSE.md).
+The OWASP AI Gateway Top 10 is licensed under the [Creative Commons Attribution ShareAlike 4.0 International License (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/). See [LICENSE.md](https://github.com/OWASP/AI-Gateway-Security-Top-10/blob/main/LICENSE.md).
 
 ## Project Leaders
 

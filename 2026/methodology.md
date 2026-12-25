@@ -1,7 +1,7 @@
 ---
 
 layout: col-sidebar
-title: "AI Gateway Security Top 10 2026 Methodology"
+title: "AI Gateway Top 10 2026 Methodology"
 tags: aigatewaytopten
 
 ---

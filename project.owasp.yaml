@@ -8,12 +8,12 @@ leaders:
   - name: Divyanshu S
     email: divyanshu.shukla@owasp.org
 level: 2
-name: OWASP AI Gateway Security Top 10
+name: OWASP AI Gateway Top 10
 pitch: The ten most critical security risks in AI gateways and LLM proxies, each backed by real world vulnerabilities.
 repositories:
   - name: AI-Gateway-Security-Top-10
     url: https://github.com/OWASP/AI-Gateway-Security-Top-10
-    description: OWASP AI Gateway Security Top 10 project repository
+    description: OWASP AI Gateway Top 10 project repository
 tags:
   - aigatewaytopten
   - ai-security

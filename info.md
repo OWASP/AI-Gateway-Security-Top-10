@@ -1,4 +1,4 @@
-### AI Gateway Security Top 10 Information
+### AI Gateway Top 10 Information
 * [Incubator Project](#)
 * Type of Project: Documentation
 * Version: 2026 draft (v0.1)
