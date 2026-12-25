@@ -13,7 +13,7 @@ pitch: The ten most critical security risks in AI gateways and LLM proxies, each
 
 AI gateways, also called LLM proxies and LLM routers, sit between applications and model providers. A single gateway holds the upstream API keys of every team, issues virtual keys, routes requests across providers and models, enforces budgets and guardrails, caches responses and logs prompts and completions. Many gateways also broker tool calls to MCP servers.
 
-That concentration of credentials, traffic and policy makes the gateway one of the most valuable targets in an AI stack. Through 2025 and 2026, open source and commercial gateways published a steady stream of security advisories: SQL injection in key verification, control plane endpoints without role checks, SSRF through request parameters, cache keys that leak identities across tenants, MCP stdio command execution and a supply chain compromise of a widely used gateway package.
+This makes the gateway a high value target. In 2025 and 2026, gateway vendors published advisories for SQL injection, control plane endpoints without role checks, SSRF, cross tenant cache leaks, MCP command execution and a supply chain compromise.
 
 The OWASP AI Gateway Top 10 identifies the ten most critical risk categories specific to AI gateways. Every category is grounded in publicly disclosed vulnerabilities. Every page gives builders, defenders and testers a concrete checklist, prevention guidance and example attack scenarios.
 
