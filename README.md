@@ -2,7 +2,7 @@
 
 The ten most critical security risks in AI gateways and LLM proxies, each backed by real world vulnerabilities.
 
-**Status:** 2026 draft (v0.1), Phase 1: Drafting.
+> **Status:** 2026 draft (v0.1), Phase 1: Drafting.
 
 ## Why
 
@@ -13,6 +13,8 @@ That concentration of credentials, traffic and policy makes the gateway one of t
 The OWASP AI Gateway Security Top 10 identifies the ten most critical risk categories specific to AI gateways. Every category is grounded in publicly disclosed vulnerabilities. Every page gives builders, defenders and testers a concrete checklist, prevention guidance and example attack scenarios.
 
 ## The List (2026)
+
+> Selection criteria and data sources are described in the [Methodology](2026/methodology.md).
 
 | ID | Risk |
 |---|---|
@@ -27,25 +29,7 @@ The OWASP AI Gateway Security Top 10 identifies the ten most critical risk categ
 | AIG09 | [Unbounded Token Consumption](2026/AIG09-2026-Unbounded-Consumption.md) |
 | AIG10 | [Supply Chain Compromise](2026/AIG10-2026-Supply-Chain-Compromise.md) |
 
-Selection criteria and data sources are described in the [Methodology](2026/methodology.md).
 
-## Repository Layout
-
-```
-AI-Gateway-Security-Top-10/
-├── index.md                 # OWASP project page
-├── tab_top10.md             # Top 10 tab
-├── tab_acknowledgements.md  # Leaders and contributors
-├── info.md, leaders.md      # OWASP sidebar
-├── project.owasp.yaml       # OWASP project metadata
-├── 2026/
-│   ├── methodology.md       # Scope, selection criteria, data sources
-│   └── AIG01-2026-*.md … AIG10-2026-*.md
-├── assets/images/
-├── CONTRIBUTING.md
-├── SECURITY.md
-└── LICENSE.md               # CC BY-SA 4.0
-```
 
 ## Each Risk Page Contains
 
@@ -53,14 +37,14 @@ Description, common weaknesses, impact, a vulnerability checklist, prevention gu
 
 ## Contributing
 
-Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Discussion happens in [#project-ai-gateway-top-10](https://owasp.slack.com/archives/C0D0C15S6KW) on OWASP Slack.
+Issues and pull requests are welcome. 
+- See [CONTRIBUTING.md](CONTRIBUTING.md).
+- Discussion happens in [#project-ai-gateway-top-10](https://owasp.slack.com/archives/C0D0C15S6KW) on OWASP Slack.
 
 ## Project Leaders
 
-- **Anjali S** ([anjali.shukla@owasp.org](mailto:anjali.shukla@owasp.org))
-- **Divyanshu S** ([divyanshu.shukla@owasp.org](mailto:divyanshu.shukla@owasp.org))
-
-Anjali S and Divyanshu S publish their research at [peachycloudsecurity.com](https://peachycloudsecurity.com) and on [YouTube](https://www.youtube.com/@peachycloudsecurity).
+- **Anjali S** ([Email](mailto:anjali.shukla@owasp.org) | [LinkedIn](https://www.linkedin.com/in/peachycloudsecurity/) | [Instagram](https://www.instagram.com/peachycloudsecurity/) | [YouTube](https://www.youtube.com/@peachycloudsecurity) | [Topmate](https://topmate.io/peachycloudsecurity))
+- **Divyanshu S** ([Email](mailto:divyanshu.shukla@owasp.org) | [LinkedIn](https://www.linkedin.com/in/iamdivyanshu/) | [Instagram](https://www.instagram.com/peachycloudsecurity/) | [YouTube](https://www.youtube.com/@peachycloudsecurity) | [Topmate](https://topmate.io/peachycloudsecurity))
 
 ## License
 
