@@ -63,7 +63,7 @@ Selection criteria and data sources are described in the [Methodology](2026/meth
 
 ## Contributing
 
-Contributions are welcome. Read the [contribution guidelines](https://github.com/OWASP/AI-Gateway-Security-Top-10/blob/main/CONTRIBUTING.md) before you contribute.
+Contributions are welcome. Read the [contribution guidelines](https://github.com/OWASP/AI-Gateway-Security-Top-10/blob/main/CONTRIBUTING.md) before you contribute. Join the discussion in [#project-ai-gateway-top-10](https://owasp.slack.com/archives/C0D0C15S6KW) on OWASP Slack.
 
 ## Licensing
 

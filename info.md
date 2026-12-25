@@ -5,6 +5,7 @@
 * Audience: Builders, Defenders, Breakers
 
 ### Downloads and Social Links
+* [OWASP Slack #project-ai-gateway-top-10](https://owasp.slack.com/archives/C0D0C15S6KW)
 * [Project Leaders on YouTube](https://www.youtube.com/@peachycloudsecurity)
 * [Project Leaders on LinkedIn](https://www.linkedin.com/in/peachycloudsecurity/)
 

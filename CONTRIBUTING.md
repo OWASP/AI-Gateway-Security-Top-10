@@ -40,7 +40,7 @@ Thank you for helping improve this project. All contributors are credited in [ta
 
 ## Community
 
-- [OWASP Slack](https://owasp.org/slack/invite)
+- [#project-ai-gateway-top-10](https://owasp.slack.com/archives/C0D0C15S6KW) on OWASP Slack. New to OWASP Slack? [Get an invite](https://owasp.org/slack/invite).
 - [YouTube channel of the project leaders](https://www.youtube.com/@peachycloudsecurity)
 
 ## Code of Conduct
