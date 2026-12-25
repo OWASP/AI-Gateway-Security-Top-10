@@ -10,8 +10,6 @@ tags: aigatewaytopten
 
 > The gateway runs MCP servers, stdio commands and tools that callers were never entitled to, which turns tool brokering into command execution.
 
-**Threat actors:** **P1** (unauthenticated network attacker); **P2** (authenticated low privilege user holding a valid key). See [Methodology](methodology.md#threat-actors).
-
 ## Description
 
 Many gateways broker tool use. They register MCP servers, expose them to keys and teams and relay tool calls from models and agents. Some support the MCP stdio transport, in which the gateway starts a local process from a configured command and arguments.

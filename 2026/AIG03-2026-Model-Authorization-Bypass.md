@@ -10,8 +10,6 @@ tags: aigatewaytopten
 
 > Callers reach models, upstream credentials and outputs that they were never granted, through model aliases, token issuers and task IDs without owner checks.
 
-**Threat actors:** **P2** (authenticated low privilege user holding a valid key). See [Methodology](methodology.md#threat-actors).
-
 ## Description
 
 Gateways decide which models, provider credentials and team resources each caller uses. They make these decisions on names that the gateway resolves itself: model aliases, wildcard groups, fallback chains, OAuth issuers and the IDs of asynchronous jobs such as batches, files and video generations.

@@ -10,8 +10,6 @@ tags: aigatewaytopten
 
 > Request fields that carry credential objects, file paths, endpoint overrides and templates lead to local file read and code execution.
 
-**Threat actors:** **P1** (unauthenticated network attacker); **P2** (authenticated low privilege user holding a valid key). See [Methodology](methodology.md#threat-actors).
-
 ## Description
 
 Gateways accept rich request bodies and pass many fields through to provider SDKs: credential objects, endpoint overrides, region settings, prompt templates and provider specific options. Provider SDKs treat these fields as trusted configuration, because they were designed to read them from the environment of the operator.

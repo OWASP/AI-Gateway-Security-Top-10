@@ -10,8 +10,6 @@ tags: aigatewaytopten
 
 > Opt outs, misread verdicts, fail open timeouts and weak custom code sandboxes let callers skip guardrails and turn them into an execution surface.
 
-**Threat actors:** **P2** (authenticated low privilege user holding a valid key). See [Methodology](methodology.md#threat-actors).
-
 ## Description
 
 Gateways enforce content safety, prompt injection filtering, PII detection and organizational policy because every request passes through them. Guardrails run as built in filters, third party moderation integrations and custom code that operators upload.

@@ -10,8 +10,6 @@ tags: aigatewaytopten
 
 > Endpoint overrides, media URLs, webhooks and MCP server URLs steer the outbound HTTP client of the gateway to internal services and cloud metadata.
 
-**Threat actors:** **P1** (unauthenticated network attacker); **P2** (authenticated low privilege user holding a valid key). See [Methodology](methodology.md#threat-actors).
-
 ## Description
 
 Making outbound HTTP requests is the core function of an AI gateway. It calls provider APIs, fetches images and documents referenced in prompts, downloads generated media, delivers webhooks and connects to MCP servers. A caller controls many of these URLs, directly in the request and indirectly through content the gateway reads.

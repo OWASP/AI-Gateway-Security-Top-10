@@ -1,0 +1,73 @@
+name: Checklist pilot report
+description: Report results from using the "Is Your Gateway Vulnerable?" checklists in a real gateway assessment.
+title: "[Pilot] <gateway> <version>"
+labels: ["pilot", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report helps the project test the checklists before release.
+        Include none of: secrets, customer names, details of vulnerabilities that the vendor has not fixed.
+  - type: input
+    id: gateway
+    attributes:
+      label: Gateway product and version
+      placeholder: LiteLLM 1.83.0
+    validations:
+      required: true
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: Deployment
+      options:
+        - Self hosted, open source
+        - Self hosted, commercial
+        - Managed service
+    validations:
+      required: true
+  - type: dropdown
+    id: risks
+    attributes:
+      label: Risks assessed
+      multiple: true
+      options:
+        - AIG01 Sensitive Data Leakage
+        - AIG02 Control Plane Exposure
+        - AIG03 Model Authorization Bypass
+        - AIG04 Request Parameter Injection
+        - AIG05 Gateway Server Side Request Forgery
+        - AIG06 Guardrail Bypass
+        - AIG07 Cache Key Collision
+        - AIG08 Unauthorized Tool Execution
+        - AIG09 Unbounded Token Consumption
+        - AIG10 Supply Chain Compromise
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results per check
+      description: "One line per check, with one value: Found, Not found, Not applicable."
+      placeholder: |
+        AIG01 check 3: Found
+        AIG05 check 2: Not found
+        AIG08 check 1: Not applicable (stdio disabled)
+    validations:
+      required: true
+  - type: textarea
+    id: unclear
+    attributes:
+      label: Checks that caused problems
+      description: "List each check that caused a problem and name the problem: hard to test, ambiguous, incorrect for this gateway."
+  - type: textarea
+    id: missing
+    attributes:
+      label: Missing checks
+      description: Issues you found in the assessment that no check covers.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: "This report contains none of: secrets, customer data, undisclosed vulnerabilities."
+          required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: OWASP Slack
+    url: https://owasp.org/slack/invite
+    about: Join OWASP Slack to discuss the project with the leaders and contributors.
+  - name: Report an undisclosed vulnerability
+    url: https://github.com/OWASP/AI-Gateway-Security-Top-10/blob/main/SECURITY.md
+    about: Report undisclosed vulnerabilities to the vendor. Do not open a public issue.

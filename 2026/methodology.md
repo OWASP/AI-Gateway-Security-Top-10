@@ -14,16 +14,6 @@ An **AI gateway** is any service that sits between AI applications and model pro
 
 Risks that belong to the model itself, such as jailbreaks of model alignment, are covered by the [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/). Risks of MCP servers and clients are covered by the [OWASP MCP Top 10](https://owasp.org/www-project-mcp-top-10/). This list covers what is specific to the gateway layer.
 
-## Threat Actors
-
-| Tier | Attacker | Access |
-|---|---|---|
-| P0 | Supply chain attacker | Write access to at least one of: the source repository, the CI/CD pipeline, the package registry, the image registry, a plugin source used by the gateway |
-| P1 | Unauthenticated network attacker | Network reach to a gateway listener without a valid credential |
-| P2 | Authenticated low privilege user | A valid low privilege credential, for example a virtual key, a viewer role, an internal user role |
-
-A risk is tagged with every tier that its precedents and scenarios show. A precedent that needs higher privilege, such as an administrator credential, states this in its summary.
-
 ## Selection Criteria
 
 1. **Gateway specific.** The risk arises from a function that AI gateways perform. The concentration of credentials and traffic in the gateway raises its impact.
@@ -39,7 +29,7 @@ The 2026 draft was built from published security advisories, read on 2026-12-25 
 - [GitHub Advisory Database](https://github.com/advisories) entries for LiteLLM, Kong Gateway Enterprise and Kong AI Gateway, MLflow AI Gateway, IBM ContextForge MCP Gateway, New API and GitLab AI Gateway.
 - [GitLab AI Gateway patch releases](https://docs.gitlab.com/releases/patches/).
 
-Every precedent cited on a risk page was checked against its advisory: identifier, affected product, severity and the behavior described. Severity marked unreviewed comes from an advisory that GitHub has not reviewed.
+Every precedent cited on a risk page was checked against its advisory: identifier, affected product, severity and the behavior described. Severity marked unreviewed comes from an advisory that GitHub has not reviewed. Each precedent summary states the access the attack requires.
 
 ## Ranking
 

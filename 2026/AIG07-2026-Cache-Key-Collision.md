@@ -10,8 +10,6 @@ tags: aigatewaytopten
 
 > Cache keys that leave out part of the caller identity give one caller the identity and cached responses of another.
 
-**Threat actors:** **P1** (unauthenticated network attacker); **P2** (authenticated low privilege user holding a valid key). See [Methodology](methodology.md#threat-actors).
-
 ## Description
 
 Gateways cache identity lookups (OIDC userinfo, key metadata), exact match responses and semantic matches keyed on embeddings to reduce latency and cost. A cache returns whatever is stored under a key, so the key must capture everything that makes a result specific to one caller.

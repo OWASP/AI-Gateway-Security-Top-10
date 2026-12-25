@@ -10,8 +10,6 @@ tags: aigatewaytopten
 
 > Admin APIs and dashboards reachable from inference traffic, missing role checks and XSS in the admin UI give an attacker control of the gateway.
 
-**Threat actors:** **P1** (unauthenticated network attacker); **P2** (authenticated low privilege user holding a valid key). See [Methodology](methodology.md#threat-actors).
-
 ## Description
 
 Every AI gateway has two planes. The data plane serves inference requests from applications and virtual key holders. The control plane is the admin dashboard and management API, where providers, keys, users, teams, budgets and plugins are configured. In many deployments both planes run in the same process on the same port behind the same authentication middleware.

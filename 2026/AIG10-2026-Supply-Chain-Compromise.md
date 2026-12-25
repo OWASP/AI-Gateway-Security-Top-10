@@ -10,8 +10,6 @@ tags: aigatewaytopten
 
 > Tampered packages, images and build pipelines deploy a malicious gateway that harvests the credentials it holds.
 
-**Threat actors:** **P0** (supply chain attacker). See [Methodology](methodology.md#threat-actors).
-
 ## Description
 
 An AI gateway holds the provider keys of a whole organization and runs with cloud credentials and broad network access. That makes the supply chain of the gateway a high value target: source repository, CI/CD pipeline, package registry releases, container images and the dependencies and plugins it loads.

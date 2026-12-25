@@ -1,0 +1,79 @@
+name: New precedent
+description: Propose a public advisory in an AI gateway product as a precedent for a risk.
+title: "[Precedent] <AIG ID>: <product> <advisory ID>"
+labels: ["precedent", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose only advisories that are already public. Report undisclosed vulnerabilities to the vendor first.
+        State every value exactly as the advisory publishes it.
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk
+      description: The risk this advisory belongs to.
+      options:
+        - AIG01 Sensitive Data Leakage
+        - AIG02 Control Plane Exposure
+        - AIG03 Model Authorization Bypass
+        - AIG04 Request Parameter Injection
+        - AIG05 Gateway Server Side Request Forgery
+        - AIG06 Guardrail Bypass
+        - AIG07 Cache Key Collision
+        - AIG08 Unauthorized Tool Execution
+        - AIG09 Unbounded Token Consumption
+        - AIG10 Supply Chain Compromise
+        - New category (explain below)
+    validations:
+      required: true
+  - type: input
+    id: product
+    attributes:
+      label: Product
+      placeholder: LiteLLM
+    validations:
+      required: true
+  - type: input
+    id: identifier
+    attributes:
+      label: Advisory identifier
+      description: CVE, GHSA and PYSEC identifiers as published.
+      placeholder: CVE-2026-00000 / GHSA-xxxx-xxxx-xxxx
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Advisory URL
+      description: Link to the canonical public advisory.
+    validations:
+      required: true
+  - type: input
+    id: severity
+    attributes:
+      label: Severity as published
+      placeholder: High
+    validations:
+      required: true
+  - type: textarea
+    id: access
+    attributes:
+      label: Access the attack requires
+      description: State what the attacker needs, for example no credential, a valid virtual key, an administrator credential.
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Two to four sentences that describe only the behavior the advisory states.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: The advisory is public and I checked every value above against it.
+          required: true

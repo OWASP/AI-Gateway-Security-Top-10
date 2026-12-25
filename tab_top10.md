@@ -1,5 +1,6 @@
 ---
-title: Top 10
+title: Top10
+displaytext: Top 10
 layout: null
 tab: true
 order: 2

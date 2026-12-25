@@ -14,20 +14,20 @@ The OWASP AI Gateway Security Top 10 identifies the ten most critical risk categ
 
 ## The List (2026)
 
-| ID | Risk | Threat actors |
-|---|---|---|
-| AIG01 | [Sensitive Data Leakage](2026/AIG01-2026-Sensitive-Data-Leakage.md) | P1, P2 |
-| AIG02 | [Control Plane Exposure](2026/AIG02-2026-Control-Plane-Exposure.md) | P1, P2 |
-| AIG03 | [Model Authorization Bypass](2026/AIG03-2026-Model-Authorization-Bypass.md) | P2 |
-| AIG04 | [Request Parameter Injection](2026/AIG04-2026-Request-Parameter-Injection.md) | P1, P2 |
-| AIG05 | [Gateway Server Side Request Forgery](2026/AIG05-2026-Gateway-SSRF.md) | P1, P2 |
-| AIG06 | [Guardrail Bypass](2026/AIG06-2026-Guardrail-Bypass.md) | P2 |
-| AIG07 | [Cache Key Collision](2026/AIG07-2026-Cache-Key-Collision.md) | P1, P2 |
-| AIG08 | [Unauthorized Tool Execution](2026/AIG08-2026-Unauthorized-Tool-Execution.md) | P1, P2 |
-| AIG09 | [Unbounded Token Consumption](2026/AIG09-2026-Unbounded-Consumption.md) | P1, P2 |
-| AIG10 | [Supply Chain Compromise](2026/AIG10-2026-Supply-Chain-Compromise.md) | P0 |
+| ID | Risk |
+|---|---|
+| AIG01 | [Sensitive Data Leakage](2026/AIG01-2026-Sensitive-Data-Leakage.md) |
+| AIG02 | [Control Plane Exposure](2026/AIG02-2026-Control-Plane-Exposure.md) |
+| AIG03 | [Model Authorization Bypass](2026/AIG03-2026-Model-Authorization-Bypass.md) |
+| AIG04 | [Request Parameter Injection](2026/AIG04-2026-Request-Parameter-Injection.md) |
+| AIG05 | [Gateway Server Side Request Forgery](2026/AIG05-2026-Gateway-SSRF.md) |
+| AIG06 | [Guardrail Bypass](2026/AIG06-2026-Guardrail-Bypass.md) |
+| AIG07 | [Cache Key Collision](2026/AIG07-2026-Cache-Key-Collision.md) |
+| AIG08 | [Unauthorized Tool Execution](2026/AIG08-2026-Unauthorized-Tool-Execution.md) |
+| AIG09 | [Unbounded Token Consumption](2026/AIG09-2026-Unbounded-Consumption.md) |
+| AIG10 | [Supply Chain Compromise](2026/AIG10-2026-Supply-Chain-Compromise.md) |
 
-Threat actor tiers: **P0** supply chain attacker, **P1** unauthenticated network attacker, **P2** authenticated low privilege user. See [Methodology](2026/methodology.md).
+Selection criteria and data sources are described in the [Methodology](2026/methodology.md).
 
 ## Repository Layout
 
@@ -39,7 +39,7 @@ AI-Gateway-Security-Top-10/
 ├── info.md, leaders.md      # OWASP sidebar
 ├── project.owasp.yaml       # OWASP project metadata
 ├── 2026/
-│   ├── methodology.md       # Scope, threat actors, selection criteria, data sources
+│   ├── methodology.md       # Scope, selection criteria, data sources
 │   └── AIG01-2026-*.md … AIG10-2026-*.md
 ├── assets/images/
 ├── CONTRIBUTING.md

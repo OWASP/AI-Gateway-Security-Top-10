@@ -10,8 +10,6 @@ tags: aigatewaytopten
 
 > Quota races, billing arithmetic errors, unauthenticated spend writes, inference without a key and missing execution limits cause denial of wallet and service exhaustion.
 
-**Threat actors:** **P1** (unauthenticated network attacker); **P2** (authenticated low privilege user holding a valid key). See [Methodology](methodology.md#threat-actors).
-
 ## Description
 
 Gateways enforce budgets, rate limits and quotas for the organization that pays the provider bill. They meter tokens, requests, images and seconds of media. They deduct balances that are cached for speed.

@@ -10,8 +10,6 @@ tags: aigatewaytopten
 
 > Provider keys, master keys, virtual keys, PII and prompts leave the gateway through its database, logs, error messages, caches and outbound requests.
 
-**Threat actors:** **P1** (unauthenticated network attacker); **P2** (authenticated low privilege user holding a valid key). See [Methodology](methodology.md#threat-actors).
-
 ## Description
 
 An AI gateway concentrates secrets. It stores the upstream provider API keys of every team, the master key of the proxy and the virtual keys it issues. It sees every prompt and completion that passes through it. Many gateways also store request and response bodies for spend tracking, debugging and analytics.

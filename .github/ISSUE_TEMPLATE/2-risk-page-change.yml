@@ -1,0 +1,57 @@
+name: Risk page change
+description: Propose a change to a weakness, check, prevention item, scenario and other content of a risk page.
+title: "[Change] <AIG ID>: <short description>"
+labels: ["content", "triage"]
+body:
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk
+      options:
+        - AIG01 Sensitive Data Leakage
+        - AIG02 Control Plane Exposure
+        - AIG03 Model Authorization Bypass
+        - AIG04 Request Parameter Injection
+        - AIG05 Gateway Server Side Request Forgery
+        - AIG06 Guardrail Bypass
+        - AIG07 Cache Key Collision
+        - AIG08 Unauthorized Tool Execution
+        - AIG09 Unbounded Token Consumption
+        - AIG10 Supply Chain Compromise
+        - Whole list (categories, ranking, methodology)
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      multiple: true
+      options:
+        - Description
+        - Common Weaknesses
+        - Impact
+        - Is Your Gateway Vulnerable?
+        - How to Prevent
+        - Example Attack Scenarios
+        - Real World Precedents
+        - Related Weaknesses
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text
+      description: Quote the text you want to change. Leave empty for an addition.
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed text
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Advisories, documentation and research that support the change.
+    validations:
+      required: true
