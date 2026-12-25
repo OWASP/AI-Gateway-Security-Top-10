@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/images/owasp-ai-gateway-top10-logo-dark.svg">
-    <img src="assets/images/owasp-ai-gateway-top10-logo.svg" alt="OWASP AI Gateway Top 10" width="640">
-  </picture>
+  <img src="assets/images/logo.png" alt="OWASP AI Gateway Top 10" width="640">
 </p>
 
 # OWASP AI Gateway Top 10
