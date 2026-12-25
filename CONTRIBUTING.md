@@ -4,14 +4,14 @@ Thank you for helping improve this project. All contributors are credited in [ta
 
 ## Ways to Contribute
 
-- **Propose a precedent:** a public advisory or CVE in an AI gateway product that fits an existing risk.
-- **Improve a risk page:** clearer descriptions, better checklists, prevention guidance or scenarios.
-- **Challenge the list:** argue for a new category, a merge, or a different ranking, with evidence.
+- **Propose a precedent:** a public advisory in an AI gateway product that fits an existing risk.
+- **Improve a risk page:** clearer descriptions, better checklists, prevention guidance and scenarios.
+- **Challenge the list:** propose new categories, merges and ranking changes with evidence.
 - **Review:** comment on open pull requests and issues.
 
 ## Evidence Rules
 
-1. Every precedent must link to a **public** advisory (vendor advisory, GitHub Security Advisory, CVE record or PYSEC entry).
+1. Every precedent links to a **public** advisory. Accepted sources are vendor advisories, GitHub Security Advisories, CVE records and PYSEC entries.
 2. State the product, identifier and severity exactly as published. Do not infer severity.
 3. Summarise only behaviour the advisory describes. Do not add impact the advisory does not state.
 4. Do not submit undisclosed vulnerabilities. Report them to the vendor first.
@@ -20,12 +20,13 @@ Thank you for helping improve this project. All contributors are credited in [ta
 
 - One risk per file, under the year folder, named `AIGNN-YYYY-Title-With-Hyphens.md`.
 - Keep the section order used by existing risk pages.
-- Write in plain, precise English. Prefer short sentences and concrete examples.
+- Write in plain, precise English with short sentences and concrete examples.
+- Write certain statements. Avoid hedging words.
 - Link CWEs to cwe.mitre.org and advisories to their canonical page.
 
 ## Process
 
-1. Open an issue describing the change, or comment on an existing one.
+1. Open an issue that describes the change. Comment on an existing issue when one already covers it.
 2. Fork the repository and create a branch.
 3. Submit a pull request that references the issue.
 4. A project leader reviews and merges.

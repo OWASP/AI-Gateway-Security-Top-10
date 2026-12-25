@@ -4,7 +4,7 @@
 * Version: 2026 draft (v0.1)
 * Audience: Builders, Defenders, Breakers
 
-### Downloads or Social Links
+### Downloads and Social Links
 * [YouTube](https://www.youtube.com/@peachycloudsecurity)
 * [LinkedIn](https://www.linkedin.com/in/peachycloudsecurity/)
 

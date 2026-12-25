@@ -1,84 +1,85 @@
 ---
 
 layout: col-sidebar
-title: "AIG06:2026 - Guardrail Bypass"
+title: "AIG06:2026 Guardrail Bypass"
 tags: aigatewaytopten
 
 ---
 
 # AIG06:2026 Guardrail Bypass
 
-> Safety and policy guardrails are skipped, ignored or turned into an execution surface through opt-outs, verdict handling or custom-code sandboxes.
+> Opt outs, misread verdicts and custom code sandboxes let callers skip guardrails and turn them into an execution surface.
 
-**Threat actors:** **P2** (authenticated low-privilege user or virtual-key holder). See [Methodology](methodology.md#threat-actors).
+**Threat actors:** **P2** (authenticated low privilege user holding a valid key). See [Methodology](methodology.md#threat-actors).
 
 ## Description
 
-Gateways are a natural place to enforce content safety, prompt-injection filtering, PII detection and organisational policy, because every request passes through them. Guardrails are implemented as built-in filters, third-party moderation integrations, or custom code that operators upload.
+Gateways enforce content safety, prompt injection filtering, PII detection and organisational policy because every request passes through them. Guardrails run as built in filters, third party moderation integrations and custom code that operators upload.
 
-Guardrail Bypass occurs when a caller can avoid a guardrail that should apply to them, when the gateway misreads the guardrail's verdict, or when the guardrail mechanism itself executes untrusted code inside the gateway process.
+Guardrail Bypass occurs in three cases. A caller avoids a guardrail that applies to them. The gateway misreads the verdict of a guardrail. The guardrail mechanism executes untrusted code inside the gateway process.
 
 ## Common Weaknesses
 
-- Per-key or per-request flags that let non-admins opt out of default-on guardrails.
-- Integration code that ignores a 'flagged' verdict under certain configurations.
-- Custom guardrail code executed in-process inside a hand-rolled Python sandbox.
-- Guardrails that inspect only part of the request (for example the first message) or only non-streamed responses.
+- Per key and per request flags that let users without the admin role opt out of guardrails enabled by default.
+- Integration code that ignores a flagged verdict under certain configurations.
+- Custom guardrail code executed in process inside a custom Python sandbox.
+- Guardrails that inspect only the first message of a request and skip streamed responses.
 
 ## Impact
 
-- Harmful, non-compliant or data-leaking content passes to or from models despite policy.
+- Harmful, non compliant and data leaking content passes to and from models despite policy.
 - Remote code execution in the gateway when guardrail code escapes its sandbox.
-- Loss of trust in compliance controls that depend on gateway enforcement.
+- Loss of the compliance controls that depend on gateway enforcement.
 
 ## Is Your Gateway Vulnerable?
 
-Your gateway is likely exposed if any of the following is true:
+Your gateway is exposed if any of the following is true:
 
-- [ ] Any non-admin setting can disable or narrow a guardrail that the administrator made default-on.
-- [ ] Guardrail integrations are not tested against the provider's actual verdict format for every threshold configuration.
+- [ ] A setting that users without the admin role control disables a guardrail that the administrator enabled by default.
+- [ ] Guardrail integrations are not tested against the actual verdict format of the provider for every threshold configuration.
 - [ ] Custom guardrail code runs in the gateway process with access to its environment.
-- [ ] Streaming responses, tool outputs and all messages in a conversation are not covered by the same guardrails.
+- [ ] Streaming responses, tool outputs and all messages of a conversation do not pass through the same guardrails.
 
 ## How to Prevent
 
-**Make policy non-negotiable**
+**Make policy mandatory**
 
-- Allow only administrators to disable or scope guardrails; ignore opt-out fields from keys and requests.
-- Lock gateway-injected system prompts so callers cannot override them.
+- Allow only administrators to disable and scope guardrails. Ignore opt out fields from keys and requests.
+- Lock system prompts injected by the gateway so callers cannot override them.
 
 **Fail closed on verdicts**
 
-- Treat any 'flagged', unknown or error verdict as a block, and test every integration against each threshold configuration.
+- Treat every flagged, unknown and error verdict as a block. Test every integration against each threshold configuration.
 
 **Isolate custom code**
 
-- Run custom guardrails out of process (separate container, Wasm or gRPC sandbox) with no access to gateway secrets, and disable runtime code-test endpoints in production.
+- Run custom guardrails out of process (separate container, Wasm, gRPC sandbox) with no access to gateway secrets. Disable runtime code test endpoints in production.
 
 ## Example Attack Scenarios
 
-### Scenario 1: Self-service opt-out
+### Scenario 1: Self service opt out
 
-A user discovers that their key accepts a field listing global guardrails to skip, and adds the organisation's PII filter to it. Requests with customer data now reach the model unfiltered.
+A user discovers that their key accepts a field listing global guardrails to skip and adds the PII filter of the organisation to it. Requests with customer data now reach the model unfiltered.
 
-### Scenario 2: Sandbox escape through a test endpoint
+### Scenario 2: Sandbox escape through a custom guardrail
 
-An administrator account is phished. The attacker uses the custom-code guardrail test endpoint to run Python that escapes the in-process sandbox and executes commands as root in the gateway container.
+An attacker escalates a valid key to `proxy_admin`. They create a custom code guardrail whose Python escapes the in process sandbox and runs commands as the proxy process.
 
-## Real-World Precedents
+## Real World Precedents
 
-Each entry links to the public advisory. Severity is as published by the vendor or advisory database.
+Each entry links to the public advisory. Severity is the value published in the advisory.
 
 | Product | Advisory | Severity | Summary |
 |---|---|---|---|
-| LiteLLM | [CVE-2026-40217 / GHSA-wxxx-gvqv-xp7p](https://github.com/BerriAI/litellm/security/advisories/GHSA-wxxx-gvqv-xp7p) | Medium | `POST /guardrails/test_custom_code` ran user-supplied Python in a hand-rolled sandbox that could be escaped with bytecode-level techniques, giving code execution in the proxy process (root in the default Docker image). A proxy-admin credential was required by default. |
-| LiteLLM | [GHSA-hhhc-pw35-9c3m](https://github.com/BerriAI/litellm/security/advisories/GHSA-hhhc-pw35-9c3m) | Medium | Non-admin users could opt their keys out of default-on guardrails with `opted_out_global_guardrails`. |
-| LiteLLM | [GHSA-88j6-m55w-9whj](https://github.com/BerriAI/litellm/security/advisories/GHSA-88j6-m55w-9whj) | Low | The Lakera guardrail ignored Lakera's flagged verdict when category thresholds were set. |
+| LiteLLM | [CVE-2026-40217 / GHSA-wxxx-gvqv-xp7p](https://github.com/BerriAI/litellm/security/advisories/GHSA-wxxx-gvqv-xp7p) | Medium | `POST /guardrails/test_custom_code` ran user supplied Python in a custom sandbox that bytecode level techniques escaped. This gave code execution in the proxy process (root in the default Docker image). A proxy admin credential was required by default. |
+| LiteLLM | [GHSA-w3rf-r5cc-8jcg](https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg) | High | Any valid key could reach `proxy_admin` through spend log query injection. It could then create a `custom_code` guardrail whose code escaped its sandbox and ran commands as the proxy process. |
+| LiteLLM | [GHSA-hhhc-pw35-9c3m](https://github.com/BerriAI/litellm/security/advisories/GHSA-hhhc-pw35-9c3m) | Medium | Users without the admin role could opt their keys out of guardrails enabled by default through `opted_out_global_guardrails`. |
+| LiteLLM | [GHSA-88j6-m55w-9whj](https://github.com/BerriAI/litellm/security/advisories/GHSA-88j6-m55w-9whj) | Low | The Lakera guardrail ignored the flagged verdict of Lakera when category thresholds were set. |
 
 ## Related Weaknesses
 
 - [CWE-693: Protection Mechanism Failure](https://cwe.mitre.org/data/definitions/693.html)
-- [CWE-913: Improper Control of Dynamically-Managed Code Resources](https://cwe.mitre.org/data/definitions/913.html)
+- [CWE-913: Improper Control of Dynamically Managed Code Resources](https://cwe.mitre.org/data/definitions/913.html)
 - [CWE-284: Improper Access Control](https://cwe.mitre.org/data/definitions/284.html)
 
 ## References

@@ -1,82 +1,84 @@
 ---
 
 layout: col-sidebar
-title: "AIG04:2026 - Parameter Path Injection"
+title: "AIG04:2026 Parameter Path Injection"
 tags: aigatewaytopten
 
 ---
 
 # AIG04:2026 Parameter Path Injection
 
-> Inference payload fields that carry credential paths, file references, endpoint overrides or templates lead to local file read or code execution.
+> Inference fields that carry credential objects, file paths, endpoint overrides and templates lead to local file read and code execution.
 
-**Threat actors:** **P2** (authenticated low-privilege user or virtual-key holder). See [Methodology](methodology.md#threat-actors).
+**Threat actors:** **P1** (unauthenticated network attacker); **P2** (authenticated low privilege user holding a valid key). See [Methodology](methodology.md#threat-actors).
 
 ## Description
 
-Gateways accept rich request bodies and pass many fields through to provider SDKs: credential objects, endpoint overrides, region settings, prompt templates and provider-specific options. Provider SDKs often treat these fields as trusted configuration, because they were designed to read them from the operator's own environment.
+Gateways accept rich request bodies and pass many fields through to provider SDKs: credential objects, endpoint overrides, region settings, prompt templates and provider specific options. Provider SDKs treat these fields as trusted configuration, because they were designed to read them from the environment of the operator.
 
-Parameter Path Injection occurs when a caller can supply such a field in an inference or utility request and the gateway hands it to an SDK, template engine or loader that reads files, runs commands or evaluates code. Blocklists of 'dangerous' parameters are a common and fragile defence, because SDKs accept aliases and nested forms.
+Parameter Path Injection occurs when a caller places attacker values in request fields that carry file paths, credential objects and templates. The gateway passes these fields to provider SDKs, credential loaders and template engines that treat them as trusted configuration. That code reads local files and executes commands inside the gateway. Blocking known field names does not stop it, because SDKs accept the same field under other names and inside nested objects.
 
 ## Common Weaknesses
 
-- Provider credential objects accepted from the request body (for example cloud `external_account` credentials with a `credential_source`).
-- Request-body safety checks based on a blocklist that misses aliases or nested objects.
+- Provider credential objects accepted from the request body, such as cloud `external_account` credentials with a `credential_source`.
+- Callback parameters such as `gcs_path_service_account` that set a local file path from the request.
+- Request body safety checks built on a blocklist that misses aliases and nested objects.
 - Prompt templates rendered by a full template engine without a sandbox.
-- Utility or test endpoints that build provider requests from caller input and are open to every authenticated role.
+- Utility and test endpoints that build provider requests from caller input and are open to every authenticated role.
 
 ## Impact
 
-- Read of local files such as `/proc/self/environ`, disclosing the master key and provider keys.
-- Remote code execution in the gateway process, which often runs as root in default container images.
-- Full gateway compromise from a low-privilege or viewer role.
+- Read of local files such as `/proc/self/environ`, which discloses the master key and provider keys.
+- Remote code execution in the gateway process, which runs as root in several default container images.
+- Full gateway compromise from a viewer role.
 
 ## Is Your Gateway Vulnerable?
 
-Your gateway is likely exposed if any of the following is true:
+Your gateway is exposed if any of the following is true:
 
-- [ ] Any credential, file path, executable or endpoint field from the request body reaches a provider SDK or loader.
-- [ ] The request-body check is a list of blocked keys rather than a list of allowed keys.
-- [ ] Prompt templates are rendered with a non-sandboxed engine.
+- [ ] A credential, file path, executable and endpoint field from the request body reaches provider code.
+- [ ] The request body check lists blocked keys instead of allowed keys.
+- [ ] Prompt templates are rendered without a sandbox.
 - [ ] Test, preview and transform utilities are available to all authenticated users.
 
 ## How to Prevent
 
 **Allowlist request fields**
 
-- Define the exact set of fields accepted on each inference route and drop everything else before it reaches provider code.
-- Never accept credential objects, file paths, executables or endpoint overrides from clients; take them only from server-side configuration.
+- Define the exact fields each inference route accepts and drop everything else before it reaches provider code.
+- Take credential objects, file paths, executables and endpoint overrides only from server side configuration. Never take them from clients.
 
 **Sandbox rendering**
 
-- Render prompt templates in a sandboxed engine with no access to attributes, imports or the environment.
+- Render prompt templates in a sandboxed engine with no access to attributes, imports and the environment.
 
 **Restrict utilities**
 
-- Limit test, preview and transform endpoints to administrators, and disable them in production where possible.
+- Limit test, preview and transform endpoints to administrators and disable them in production.
 
 ## Example Attack Scenarios
 
 ### Scenario 1: Viewer role reads the master key
 
-A user with a read-only viewer role calls a request-transform utility and passes a cloud credential object under an alias that the blocklist does not cover. The credential loader reads `/proc/self/environ` and sends its contents to a token URL the attacker controls.
+A user with a read only viewer role calls a request transform utility and passes a cloud credential object under an alias that the blocklist does not cover. The credential loader reads `/proc/self/environ` and sends its contents to a token URL the attacker controls.
 
 ### Scenario 2: Template code execution
 
 An authenticated user submits a prompt template to a test endpoint. The template engine evaluates an expression that reaches Python internals and runs a shell command inside the gateway container.
 
-## Real-World Precedents
+## Real World Precedents
 
-Each entry links to the public advisory. Severity is as published by the vendor or advisory database.
+Each entry links to the public advisory. Severity is the value published in the advisory.
 
 | Product | Advisory | Severity | Summary |
 |---|---|---|---|
-| LiteLLM | [CVE-2026-145673 / GHSA-g5ff-637f-6q2m](https://github.com/BerriAI/litellm/security/advisories/GHSA-g5ff-637f-6q2m) | High | `/utils/transform_request` passed caller-supplied Vertex AI credentials (`vertex_ai_credentials` alias missed by the blocklist) to the credential loader. Any authenticated user, including `internal_user_viewer`, could read local files; command execution was possible when `GOOGLE_EXTERNAL_ACCOUNT_ALLOW_EXECUTABLES=1` was set. |
-| LiteLLM | [CVE-2026-42203 / GHSA-xqmj-j6mv-4862](https://github.com/BerriAI/litellm/security/advisories/GHSA-xqmj-j6mv-4862) | High | Server-side template injection in `POST /prompts/test`: templates were rendered without a sandbox, so any authenticated user could run code in the proxy process and expose environment secrets. |
+| LiteLLM | [CVE-2026-145673 / GHSA-g5ff-637f-6q2m](https://github.com/BerriAI/litellm/security/advisories/GHSA-g5ff-637f-6q2m) | High | `/utils/transform_request` passed caller supplied Vertex AI credentials to the credential loader, because the `vertex_ai_credentials` alias was missing from the blocklist. Any authenticated user including `internal_user_viewer` could read local files. Command execution followed when `GOOGLE_EXTERNAL_ACCOUNT_ALLOW_EXECUTABLES=1` was set. |
+| LiteLLM | [CVE-2026-145672 / GHSA-qwjr-vrvc-999g](https://github.com/advisories/GHSA-qwjr-vrvc-999g) | Critical (unreviewed) | On Enterprise licensed proxies, callback parameters such as `gcs_path_service_account` in LLM route requests set a local file path that the proxy read and sent to a URL the attacker chose. Unauthenticated attackers could exfiltrate `/proc/self/environ` with `LITELLM_MASTER_KEY` and provider keys. |
+| LiteLLM | [CVE-2026-42203 / GHSA-xqmj-j6mv-4862](https://github.com/BerriAI/litellm/security/advisories/GHSA-xqmj-j6mv-4862) | High | Server side template injection in `POST /prompts/test`. Templates were rendered without a sandbox, so any authenticated user could run code in the proxy process with access to its environment. |
 
 ## Related Weaknesses
 
-- [CWE-73: External Control of File Name or Path](https://cwe.mitre.org/data/definitions/73.html)
+- [CWE-73: External Control of File Name and Path](https://cwe.mitre.org/data/definitions/73.html)
 - [CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine](https://cwe.mitre.org/data/definitions/1336.html)
 - [CWE-20: Improper Input Validation](https://cwe.mitre.org/data/definitions/20.html)
 

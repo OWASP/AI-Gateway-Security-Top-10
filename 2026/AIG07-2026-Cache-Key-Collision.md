@@ -1,76 +1,76 @@
 ---
 
 layout: col-sidebar
-title: "AIG07:2026 - Cache Key Collision"
+title: "AIG07:2026 Cache Key Collision"
 tags: aigatewaytopten
 
 ---
 
 # AIG07:2026 Cache Key Collision
 
-> Flawed construction of session, identity or response cache keys lets one caller receive another caller's identity or cached responses.
+> Session, identity and response cache keys built wrongly give one caller the identity and cached responses of another.
 
-**Threat actors:** **P1** (unauthenticated network attacker); **P2** (authenticated low-privilege user or virtual-key holder). See [Methodology](methodology.md#threat-actors).
+**Threat actors:** **P1** (unauthenticated network attacker); **P2** (authenticated low privilege user holding a valid key). See [Methodology](methodology.md#threat-actors).
 
 ## Description
 
-Gateways cache aggressively to reduce latency and cost: identity lookups (OIDC userinfo, key metadata), exact-match response caches, and semantic caches keyed on embeddings. A cache returns whatever is stored under a key, so the key must capture everything that makes a result specific to one caller.
+Gateways cache identity lookups (OIDC userinfo, key metadata), exact match responses and semantic matches keyed on embeddings to reduce latency and cost. A cache returns whatever is stored under a key, so the key must capture everything that makes a result specific to one caller.
 
-Cache Key Collision occurs when two different callers or contexts produce the same cache key. Keys built from token prefixes, from the prompt alone, or without the host, tenant or permission scope let an attacker inherit a cached identity or receive responses generated for someone else.
+Cache Key Collision occurs when two different callers produce the same cache key. Keys built from token prefixes, keys built from the prompt alone and keys without the host, tenant and permission scope let an attacker inherit a cached identity and receive responses generated for someone else.
 
 ## Common Weaknesses
 
-- Identity caches keyed on a truncated token, where tokens share a common prefix (for example JWT headers).
-- Response caches keyed only on the prompt and model, without team, user or permission scope.
-- Proxy caches that omit the request hostname, mixing responses across virtual hosts or tenants.
+- Identity caches keyed on a truncated token, where tokens share a common prefix such as the JWT header.
+- Response caches keyed only on the prompt and model, without team, user and permission scope.
+- Proxy caches that omit the request hostname and mix responses across virtual hosts and tenants.
 - Semantic caches shared across tenants with a similarity threshold that matches unrelated prompts.
 
 ## Impact
 
-- Authentication bypass and session takeover, including of administrator identities.
-- Cross-tenant disclosure of completions that contain confidential data.
-- Policy bypass when a cached response generated under a permissive scope is served under a restrictive one.
+- Authentication bypass and session takeover, including administrator identities.
+- Cross tenant disclosure of completions that contain confidential data.
+- Policy bypass when a response cached under a permissive scope is served under a restrictive one.
 
 ## Is Your Gateway Vulnerable?
 
-Your gateway is likely exposed if any of the following is true:
+Your gateway is exposed if any of the following is true:
 
-- [ ] Any identity cache uses a substring or prefix of a credential as its key.
-- [ ] Response cache keys do not include tenant, team, user and the permission scope that affected the response.
-- [ ] Caches are shared between hosts, tenants or environments.
+- [ ] An identity cache uses a substring of a credential as its key.
+- [ ] Response cache keys leave out the tenant, team, user and permission scope that shaped the response.
+- [ ] Caches are shared between hosts, tenants and environments.
 
 ## How to Prevent
 
 **Key on full identity**
 
-- Use a cryptographic hash (for example SHA-256) of the full token as the identity cache key, and keep cache lifetimes shorter than token lifetimes.
+- Use a SHA-256 hash of the full token as the identity cache key and keep cache lifetimes shorter than token lifetimes.
 
 **Partition response caches**
 
-- Include tenant, team, user, host and permission scope in every response and semantic cache key, and make cross-tenant sharing an explicit opt-in.
+- Include tenant, team, user, host and permission scope in every response and semantic cache key. Make sharing across tenants an explicit opt in.
 
 **Test for collisions**
 
-- Add tests that issue identical prompts from different tenants and assert that no cached response crosses the boundary.
+- Add tests that send identical prompts from different tenants and assert that no cached response crosses the boundary.
 
 ## Example Attack Scenarios
 
 ### Scenario 1: Token prefix collision
 
-JWT authentication is enabled and the userinfo cache is keyed on the first 20 characters of the token. Because every token signed with the same algorithm shares that header prefix, an attacker's forged token hits a cached administrator entry.
+JWT authentication is enabled and the userinfo cache is keyed on the first 20 characters of the token. Every token signed with the same algorithm shares that header prefix, so a forged token from the attacker hits a cached administrator entry.
 
 ### Scenario 2: Shared exact cache
 
-Two teams ask the same question about a shared document. The second team receives the first team's cached answer, which includes details only the first team was allowed to see.
+Two teams ask the same question about a shared document. The second team receives the cached answer of the first team, which includes details only the first team was allowed to see.
 
-## Real-World Precedents
+## Real World Precedents
 
-Each entry links to the public advisory. Severity is as published by the vendor or advisory database.
+Each entry links to the public advisory. Severity is the value published in the advisory.
 
 | Product | Advisory | Severity | Summary |
 |---|---|---|---|
-| LiteLLM | [CVE-2026-35030 / GHSA-jjhc-v7c2-5hh6](https://github.com/BerriAI/litellm/security/advisories/GHSA-jjhc-v7c2-5hh6) | Critical | With JWT authentication enabled, the OIDC userinfo cache used `token[:20]` as its key. Tokens from the same signing algorithm share those characters, so an unauthenticated attacker could inherit a legitimate user's cached identity. |
-| Kong Gateway Enterprise / Kong AI Gateway | [CVE-2026-92545 / GHSA-cfcv-hfxc-g2rj](https://github.com/advisories/GHSA-cfcv-hfxc-g2rj) | High | The proxy-cache and proxy-cache-advanced plugins omitted the request hostname from the cache key, so a response cached for one hostname could be served for another. |
+| LiteLLM | [CVE-2026-35030 / GHSA-jjhc-v7c2-5hh6](https://github.com/BerriAI/litellm/security/advisories/GHSA-jjhc-v7c2-5hh6) | Critical | With JWT authentication enabled, the OIDC userinfo cache used `token[:20]` as its key. Tokens from the same signing algorithm share those characters, so an unauthenticated attacker could inherit the cached identity of a legitimate user. |
+| Kong Gateway Enterprise / Kong AI Gateway | [CVE-2026-92545 / GHSA-cfcv-hfxc-g2rj](https://github.com/advisories/GHSA-cfcv-hfxc-g2rj) | High | The `proxy-cache` and `proxy-cache-advanced` plugins omitted the request hostname from the cache key, so a response cached for one hostname could be served for another. |
 | LiteLLM | [GHSA-9g9p-q4rr-2ch5](https://github.com/BerriAI/litellm/security/advisories/GHSA-9g9p-q4rr-2ch5) | Medium | The exact response cache returned cached responses to callers on other teams. |
 
 ## Related Weaknesses
