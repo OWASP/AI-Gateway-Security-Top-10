@@ -40,6 +40,7 @@ Description, common weaknesses, impact, a vulnerability checklist, prevention gu
 Issues and pull requests are welcome. 
 - See [CONTRIBUTING.md](CONTRIBUTING.md).
 - Discussion happens in [#project-ai-gateway-top-10](https://owasp.slack.com/archives/C0D0C15S6KW) on OWASP Slack.
+- Join the project on owasp.org: [owasp.org/projects/ai-gateway-security-top-10](https://owasp.org/projects/ai-gateway-security-top-10?join=1).
 
 ## Project Leaders
 
