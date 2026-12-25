@@ -2,9 +2,9 @@
   <img src="assets/images/logo.png" alt="OWASP AI Gateway Top 10" width="640">
 </p>
 
-# OWASP AI Gateway Top 10
+# OWASP AI Gateway Security Top 10
 
-The ten most critical security risks in AI gateways and LLM proxies. Every risk is backed by a publicly disclosed vulnerability in a popular au gateway, with a checklist, prevention guidance and attack scenarios.
+The ten most critical security risks in AI gateways and LLM proxies. Every risk is backed by a publicly disclosed vulnerability in a popular AI gateway, with a checklist, prevention guidance and attack scenarios.
 
 > **Status:** 2026 draft (v0.1), Phase 1: Drafting.
 

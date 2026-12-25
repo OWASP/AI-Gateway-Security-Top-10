@@ -1,4 +1,4 @@
-# Contributing to the OWASP AI Gateway Top 10
+# Contributing to the OWASP AI Gateway Security Top 10
 
 Thank you for helping improve this project. All contributors are credited in [tab_acknowledgements.md](tab_acknowledgements.md).
 

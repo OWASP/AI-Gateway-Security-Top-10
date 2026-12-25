@@ -7,7 +7,7 @@ order: 2
 tags: aigatewaytopten
 ---
 
-## OWASP AI Gateway Top 10 (2026 draft, v0.1)
+## OWASP AI Gateway Security Top 10 (2026 draft, v0.1)
 
 ### [AIG01:2026 Sensitive Data Leakage](2026/AIG01-2026-Sensitive-Data-Leakage)
 

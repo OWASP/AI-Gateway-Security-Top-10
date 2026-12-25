@@ -1,7 +1,7 @@
 ---
 
 layout: col-sidebar
-title: OWASP AI Gateway Top 10
+title: OWASP AI Gateway Security Top 10
 tags: aigatewaytopten
 level: 2
 type: documentation
@@ -9,7 +9,7 @@ pitch: The ten most critical security risks in AI gateways and LLM proxies, each
 
 ---
 
-## About the AI Gateway Top 10
+## About the AI Gateway Security Top 10
 
 AI gateways, also called LLM proxies and LLM routers, sit between applications and model providers. A single gateway holds the upstream API keys of every team, issues virtual keys, routes requests across providers and models, enforces budgets and guardrails, caches responses and logs prompts and completions. Many gateways also broker tool calls to MCP servers.
 
