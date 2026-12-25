@@ -21,7 +21,15 @@ Anjali is a cloud security engineer experienced in DevSecOps and Kubernetes secu
 
 Divyanshu is a Staff Security Engineer experienced in cloud security, Kubernetes security, DevSecOps, web application penetration testing and threat modelling. He has reported vulnerabilities to Airbnb, Google, Microsoft, AWS, Apple, Amazon, Samsung, Zomato, Xiaomi, Alibaba, Opera, Proton Mail and MobiKwik. He received CVE-2019-8727, CVE-2019-16918, CVE-2019-12278 and CVE-2019-14962. He is co lead of OWASP EKS Goat and OWASP GKE Goat, author of Burp-o-mation and very-vulnerable-serverless, an AWS Community Builder for security. He was a DEF CON Cloud Village crew member in 2020, 2021 and 2022. He has spoken at Black Hat USA, Black Hat Europe, Seasides, c0c0n, Nullcon, BruCON, BSides Bangalore and BSides Ahmedabad. He won "Cybersecurity Samurai 2023" at BSides Bangalore and "Cloud Security Champion" at CSA Bangalore 2023.
 
-Contact: [peachycloudsecurity.com](https://peachycloudsecurity.com)
+### Leader Channels
+
+Anjali S and Divyanshu S share their research through these channels:
+
+- Website: [peachycloudsecurity.com](https://peachycloudsecurity.com)
+- YouTube: [youtube.com/@peachycloudsecurity](https://www.youtube.com/@peachycloudsecurity)
+- LinkedIn: [linkedin.com/in/peachycloudsecurity](https://www.linkedin.com/in/peachycloudsecurity/)
+- Instagram: [instagram.com/peachycloudsecurity](https://instagram.com/peachycloudsecurity)
+- Topmate: [topmate.io/peachycloudsecurity](https://topmate.io/peachycloudsecurity)
 
 ## Contributors
 
@@ -32,11 +40,3 @@ The list is maintained from GitHub contribution history. Every accepted contribu
 | Authors | Anjali S, Divyanshu S |
 | Reviewers | Open: see [CONTRIBUTING.md](https://github.com/OWASP/AI-Gateway-Security-Top-10/blob/main/CONTRIBUTING.md) |
 | Contributors | Open |
-
-## Community
-
-- YouTube: [youtube.com/@peachycloudsecurity](https://www.youtube.com/@peachycloudsecurity)
-- Instagram: [instagram.com/peachycloudsecurity](https://instagram.com/peachycloudsecurity)
-- LinkedIn: [linkedin.com/in/peachycloudsecurity](https://www.linkedin.com/in/peachycloudsecurity/)
-- Website: [peachycloudsecurity.com](https://peachycloudsecurity.com)
-- Topmate: [topmate.io/peachycloudsecurity](https://topmate.io/peachycloudsecurity)

@@ -1,12 +1,12 @@
 ---
 
 layout: col-sidebar
-title: "AIG04:2026 Parameter Path Injection"
+title: "AIG04:2026 Request Parameter Injection"
 tags: aigatewaytopten
 
 ---
 
-# AIG04:2026 Parameter Path Injection
+# AIG04:2026 Request Parameter Injection
 
 > Request fields that carry credential objects, file paths, endpoint overrides and templates lead to local file read and code execution.
 
@@ -16,7 +16,7 @@ tags: aigatewaytopten
 
 Gateways accept rich request bodies and pass many fields through to provider SDKs: credential objects, endpoint overrides, region settings, prompt templates and provider specific options. Provider SDKs treat these fields as trusted configuration, because they were designed to read them from the environment of the operator.
 
-Parameter Path Injection occurs when a caller places attacker controlled values in request fields that carry file paths, credential objects and templates. The gateway passes these fields to provider SDKs, credential loaders and template engines that treat them as trusted configuration. That code then reads local files and runs commands inside the gateway. Blocking known field names does not stop it, because SDKs accept the same field under other names and inside nested objects.
+Request Parameter Injection occurs when a caller places attacker controlled values in request fields that carry file paths, credential objects and templates. The gateway passes these fields to provider SDKs, credential loaders and template engines that treat them as trusted configuration. That code then reads local files and runs commands inside the gateway. Blocking known field names does not stop it, because SDKs accept the same field under other names and inside nested objects.
 
 ## Common Weaknesses
 
@@ -90,4 +90,4 @@ Each entry links to the public advisory. Severity is the value published in the 
 - [OWASP API Security Top 10](https://owasp.org/API-Security/)
 - [OWASP MCP Top 10](https://owasp.org/www-project-mcp-top-10/)
 
-[Suggest a change on GitHub](https://github.com/OWASP/AI-Gateway-Security-Top-10/blob/main/2026/AIG04-2026-Parameter-Path-Injection.md)
+[Suggest a change on GitHub](https://github.com/OWASP/AI-Gateway-Security-Top-10/blob/main/2026/AIG04-2026-Request-Parameter-Injection.md)

@@ -19,7 +19,7 @@ The OWASP AI Gateway Security Top 10 identifies the ten most critical risk categ
 | AIG01 | [Sensitive Data Leakage](2026/AIG01-2026-Sensitive-Data-Leakage.md) | P1, P2 |
 | AIG02 | [Control Plane Exposure](2026/AIG02-2026-Control-Plane-Exposure.md) | P1, P2 |
 | AIG03 | [Model Authorization Bypass](2026/AIG03-2026-Model-Authorization-Bypass.md) | P2 |
-| AIG04 | [Parameter Path Injection](2026/AIG04-2026-Parameter-Path-Injection.md) | P1, P2 |
+| AIG04 | [Request Parameter Injection](2026/AIG04-2026-Request-Parameter-Injection.md) | P1, P2 |
 | AIG05 | [Gateway Server Side Request Forgery](2026/AIG05-2026-Gateway-SSRF.md) | P1, P2 |
 | AIG06 | [Guardrail Bypass](2026/AIG06-2026-Guardrail-Bypass.md) | P2 |
 | AIG07 | [Cache Key Collision](2026/AIG07-2026-Cache-Key-Collision.md) | P1, P2 |
@@ -60,7 +60,7 @@ Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Anjali S** ([anjali.shukla@owasp.org](mailto:anjali.shukla@owasp.org))
 - **Divyanshu S** ([divyanshu.shukla@owasp.org](mailto:divyanshu.shukla@owasp.org))
 
-Contact: [peachycloudsecurity.com](https://peachycloudsecurity.com)
+Anjali S and Divyanshu S publish their research at [peachycloudsecurity.com](https://peachycloudsecurity.com) and on [YouTube](https://www.youtube.com/@peachycloudsecurity).
 
 ## License
 

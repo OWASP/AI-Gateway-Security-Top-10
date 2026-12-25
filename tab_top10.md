@@ -20,9 +20,9 @@ Control Plane Exposure occurs in three cases. Administrative APIs and management
 
 Model Authorization Bypass occurs when a caller uses models, upstream credentials and outputs outside their grant. Four weaknesses cause it. The gateway checks a model alias before resolving it. The key holder overrides the model list of the key. The gateway trusts token issuers that the caller configured. Asynchronous tasks are looked up by ID alone.
 
-### [AIG04:2026 Parameter Path Injection](2026/AIG04-2026-Parameter-Path-Injection)
+### [AIG04:2026 Request Parameter Injection](2026/AIG04-2026-Request-Parameter-Injection)
 
-Parameter Path Injection occurs when a caller places attacker controlled values in request fields that carry file paths, credential objects and templates, for example `gcs_path_service_account: /proc/self/environ`. The gateway passes these fields to provider SDKs, credential loaders and template engines that treat them as trusted configuration. That code then reads local files and runs commands inside the gateway. Blocking known field names does not stop it, because SDKs accept the same field under other names and inside nested objects.
+Request Parameter Injection occurs when a caller places attacker controlled values in request fields that carry file paths, credential objects and templates, for example `gcs_path_service_account: /proc/self/environ`. The gateway passes these fields to provider SDKs, credential loaders and template engines that treat them as trusted configuration. That code then reads local files and runs commands inside the gateway. Blocking known field names does not stop it, because SDKs accept the same field under other names and inside nested objects.
 
 ### [AIG05:2026 Gateway Server Side Request Forgery](2026/AIG05-2026-Gateway-SSRF)
 

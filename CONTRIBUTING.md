@@ -35,7 +35,7 @@ Thank you for helping improve this project. All contributors are credited in [ta
 ## Community
 
 - [OWASP Slack](https://owasp.org/slack/invite)
-- [YouTube: @peachycloudsecurity](https://www.youtube.com/@peachycloudsecurity)
+- [YouTube channel of the project leaders](https://www.youtube.com/@peachycloudsecurity)
 
 ## Code of Conduct
 

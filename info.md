@@ -5,8 +5,8 @@
 * Audience: Builders, Defenders, Breakers
 
 ### Downloads and Social Links
-* [YouTube](https://www.youtube.com/@peachycloudsecurity)
-* [LinkedIn](https://www.linkedin.com/in/peachycloudsecurity/)
+* [Project Leaders on YouTube](https://www.youtube.com/@peachycloudsecurity)
+* [Project Leaders on LinkedIn](https://www.linkedin.com/in/peachycloudsecurity/)
 
 ### Code Repository
 * [GitHub](https://github.com/OWASP/AI-Gateway-Security-Top-10)

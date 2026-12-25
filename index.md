@@ -28,7 +28,7 @@ The OWASP AI Gateway Security Top 10 identifies the ten most critical risk categ
 * [AIG01:2026 Sensitive Data Leakage](2026/AIG01-2026-Sensitive-Data-Leakage)
 * [AIG02:2026 Control Plane Exposure](2026/AIG02-2026-Control-Plane-Exposure)
 * [AIG03:2026 Model Authorization Bypass](2026/AIG03-2026-Model-Authorization-Bypass)
-* [AIG04:2026 Parameter Path Injection](2026/AIG04-2026-Parameter-Path-Injection)
+* [AIG04:2026 Request Parameter Injection](2026/AIG04-2026-Request-Parameter-Injection)
 * [AIG05:2026 Gateway Server Side Request Forgery](2026/AIG05-2026-Gateway-SSRF)
 * [AIG06:2026 Guardrail Bypass](2026/AIG06-2026-Guardrail-Bypass)
 * [AIG07:2026 Cache Key Collision](2026/AIG07-2026-Cache-Key-Collision)
@@ -43,7 +43,7 @@ The OWASP AI Gateway Security Top 10 identifies the ten most critical risk categ
 | AIG01 | [Sensitive Data Leakage](2026/AIG01-2026-Sensitive-Data-Leakage) | P1, P2 | Provider keys, master keys, virtual keys, PII and prompts leave the gateway through its database, logs, error messages, caches and outbound requests. |
 | AIG02 | [Control Plane Exposure](2026/AIG02-2026-Control-Plane-Exposure) | P1, P2 | Admin APIs and dashboards reachable from inference traffic, missing role checks and XSS in the admin UI give an attacker control of the gateway. |
 | AIG03 | [Model Authorization Bypass](2026/AIG03-2026-Model-Authorization-Bypass) | P2 | Callers reach models, upstream credentials and outputs that they were never granted, through model aliases, token issuers and task IDs without owner checks. |
-| AIG04 | [Parameter Path Injection](2026/AIG04-2026-Parameter-Path-Injection) | P1, P2 | Request fields that carry credential objects, file paths, endpoint overrides and templates lead to local file read and code execution. |
+| AIG04 | [Request Parameter Injection](2026/AIG04-2026-Request-Parameter-Injection) | P1, P2 | Request fields that carry credential objects, file paths, endpoint overrides and templates lead to local file read and code execution. |
 | AIG05 | [Gateway Server Side Request Forgery](2026/AIG05-2026-Gateway-SSRF) | P1, P2 | Endpoint overrides, media URLs, webhooks and MCP server URLs steer the outbound HTTP client of the gateway to internal services and cloud metadata. |
 | AIG06 | [Guardrail Bypass](2026/AIG06-2026-Guardrail-Bypass) | P2 | Opt outs, misread verdicts, fail open timeouts and weak custom code sandboxes let callers skip guardrails and turn them into an execution surface. |
 | AIG07 | [Cache Key Collision](2026/AIG07-2026-Cache-Key-Collision) | P1, P2 | Cache keys that leave out part of the caller identity give one caller the identity and cached responses of another. |
