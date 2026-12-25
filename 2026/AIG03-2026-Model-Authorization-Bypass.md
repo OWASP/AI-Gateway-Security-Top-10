@@ -63,7 +63,7 @@ A user learns the generation task ID of another tenant from a shared log line an
 
 A user without the admin role edits a configuration field on their own key that the gateway uses for routing. The field adds a restricted model that is not in the approved list of the key.
 
-## Real World Precedents
+## Precedents
 
 Each entry links to the public advisory. Severity is the value published in the advisory.
 

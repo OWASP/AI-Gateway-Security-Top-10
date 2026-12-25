@@ -66,7 +66,7 @@ A low privilege user calls the MCP connection test endpoint with a stdio configu
 
 A key granted one MCP server sends a Responses API request that names a toolset from another server. The gateway resolves the toolset and calls tools the key was never granted.
 
-## Real World Precedents
+## Precedents
 
 Each entry links to the public advisory. Severity is the value published in the advisory.
 

@@ -1,5 +1,5 @@
 name: Checklist pilot report
-description: Report results from using the "Is Your Gateway Vulnerable?" checklists in a real gateway assessment.
+description: Report results from using the "Is Your Gateway Vulnerable?" checklists in a gateway assessment.
 title: "[Pilot] <gateway> <version>"
 labels: ["pilot", "triage"]
 body:

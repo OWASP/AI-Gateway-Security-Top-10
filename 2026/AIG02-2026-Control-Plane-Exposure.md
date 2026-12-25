@@ -91,7 +91,7 @@ A user calls the self service profile update endpoint and sets `user_role` to `p
 
 An attacker sets their identity provider display name to a script payload and completes the SSO flow. They send the resulting callback URL to a logged in administrator. The script runs in the gateway origin with the session of the administrator.
 
-## Real World Precedents
+## Precedents
 
 Each entry links to the public advisory. Severity is the value published in the advisory.
 

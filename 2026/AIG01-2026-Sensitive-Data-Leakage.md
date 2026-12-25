@@ -89,7 +89,7 @@ An attacker sends a crafted `Authorization` header to a public inference route. 
 
 Prompt logging is enabled for debugging. The gateway stores full request headers in its spend log table. A user with read access to spend logs collects the bearer tokens and session cookies of other users.
 
-## Real World Precedents
+## Precedents
 
 Each entry links to the public advisory. Severity is the value published in the advisory.
 

@@ -17,7 +17,7 @@ Risks that belong to the model itself, such as jailbreaks of model alignment, ar
 ## Selection Criteria
 
 1. **Gateway specific.** The risk arises from a function that AI gateways perform. The concentration of credentials and traffic in the gateway raises its impact.
-2. **Evidenced.** Each category has at least one publicly disclosed vulnerability in a real gateway product, linked to its advisory.
+2. **Evidenced.** Each category has at least one publicly disclosed vulnerability in a gateway product, linked to its advisory.
 3. **Actionable.** Each category maps to controls that builders and operators implement and testers verify.
 
 ## Data Sources

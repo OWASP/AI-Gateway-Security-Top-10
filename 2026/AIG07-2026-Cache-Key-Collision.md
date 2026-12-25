@@ -62,7 +62,7 @@ JWT authentication is enabled and the userinfo cache is keyed on the first 20 ch
 
 Two teams ask the same question about a shared document. The second team receives the cached answer of the first team, which includes details only the first team was allowed to see.
 
-## Real World Precedents
+## Precedents
 
 Each entry links to the public advisory. Severity is the value published in the advisory.
 

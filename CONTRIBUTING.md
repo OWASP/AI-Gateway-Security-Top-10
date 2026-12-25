@@ -29,7 +29,7 @@ Thank you for helping improve this project. All contributors are credited in [ta
 
 - [New precedent](https://github.com/OWASP/AI-Gateway-Security-Top-10/issues/new?template=1-new-precedent.yml): propose a public advisory for a risk.
 - [Risk page change](https://github.com/OWASP/AI-Gateway-Security-Top-10/issues/new?template=2-risk-page-change.yml): propose a change to a risk page with evidence.
-- [Checklist pilot report](https://github.com/OWASP/AI-Gateway-Security-Top-10/issues/new?template=3-checklist-pilot-report.yml): report results from a real gateway assessment.
+- [Checklist pilot report](https://github.com/OWASP/AI-Gateway-Security-Top-10/issues/new?template=3-checklist-pilot-report.yml): report results from a gateway assessment.
 
 ## Process
 

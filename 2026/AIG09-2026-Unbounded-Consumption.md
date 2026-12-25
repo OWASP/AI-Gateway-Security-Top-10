@@ -66,7 +66,7 @@ A user sends many inference requests while saving a profile setting again and ag
 
 A user requests an image generation with a huge `n`. The billing code multiplies the per image cost by `n`, overflows to a large negative number at settlement and credits the balance of the user.
 
-## Real World Precedents
+## Precedents
 
 Each entry links to the public advisory. Severity is the value published in the advisory.
 

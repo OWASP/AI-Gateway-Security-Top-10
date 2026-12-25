@@ -69,7 +69,7 @@ The gateway blocks `api_base` at the top level of the request body but builds it
 
 A user registers an MCP server URL whose hostname first resolves to a public address and then to an internal one. The gateway validates the first answer and connects with the second. It then lists and invokes tools on an internal MCP server.
 
-## Real World Precedents
+## Precedents
 
 Each entry links to the public advisory. Severity is the value published in the advisory.
 

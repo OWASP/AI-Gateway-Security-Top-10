@@ -33,7 +33,7 @@ body:
         - Is Your Gateway Vulnerable?
         - How to Prevent
         - Example Attack Scenarios
-        - Real World Precedents
+        - Precedents
         - Related Weaknesses
     validations:
       required: true

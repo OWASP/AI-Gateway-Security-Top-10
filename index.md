@@ -5,7 +5,7 @@ title: OWASP AI Gateway Top 10
 tags: aigatewaytopten
 level: 2
 type: documentation
-pitch: The ten most critical security risks in AI gateways and LLM proxies, each backed by real world vulnerabilities.
+pitch: The ten most critical security risks in AI gateways and LLM proxies, each backed by publicly disclosed vulnerabilities.
 
 ---
 
@@ -55,9 +55,9 @@ Selection criteria and data sources are described in the [Methodology](2026/meth
 
 ## Road Map
 
-- **Phase 1: Drafting** (current). Initial list, risk pages and verified real world precedents.
+- **Phase 1: Drafting** (current). Initial list, risk pages and verified precedents.
 - **Phase 2: Community review.** Public review of categories, ranking and precedents through GitHub issues and pull requests.
-- **Phase 3: Release candidate.** Incorporate feedback and pilot the checklists in real gateway assessments. Share results through a [checklist pilot report](https://github.com/OWASP/AI-Gateway-Security-Top-10/issues/new?template=3-checklist-pilot-report.yml).
+- **Phase 3: Release candidate.** Incorporate feedback and pilot the checklists in gateway assessments. Share results through a [checklist pilot report](https://github.com/OWASP/AI-Gateway-Security-Top-10/issues/new?template=3-checklist-pilot-report.yml).
 - **Phase 4: Release.** Publish the first stable version.
 - **Phase 5: Continuous improvement.** Periodic updates as new advisories and attack techniques appear.
 

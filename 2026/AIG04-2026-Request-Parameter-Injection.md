@@ -65,7 +65,7 @@ A user with a read only viewer role calls a request transform utility and passes
 
 An authenticated user submits a prompt template to a test endpoint. The template engine evaluates an expression that reaches Python internals and runs a shell command inside the gateway container.
 
-## Real World Precedents
+## Precedents
 
 Each entry links to the public advisory. Severity is the value published in the advisory.
 

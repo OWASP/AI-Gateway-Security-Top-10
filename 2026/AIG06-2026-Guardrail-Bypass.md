@@ -69,7 +69,7 @@ A user discovers that their key accepts a field listing global guardrails to ski
 
 An attacker escalates a valid key to `proxy_admin`. They create a custom code guardrail whose Python escapes the in process sandbox and runs commands as the proxy process.
 
-## Real World Precedents
+## Precedents
 
 Each entry links to the public advisory. Severity is the value published in the advisory.
 

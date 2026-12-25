@@ -63,7 +63,7 @@ The publishing credential of a maintainer is stolen through a compromised CI too
 
 A deployment pulls the gateway image by the `latest` tag. An attacker with registry access replaces the tag with a backdoored image, which the deployment picks up at the next restart.
 
-## Real World Precedents
+## Precedents
 
 Each entry links to the public advisory. Severity is the value published in the advisory.
 
