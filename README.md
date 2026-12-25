@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/images/logo.png" alt="OWASP AI Gateway Top 10" width="640">
+  <img src="assets/images/logo.png" alt="OWASP AI Gateway Security Top 10" width="640">
 </p>
 
 # OWASP AI Gateway Security Top 10
