@@ -89,8 +89,7 @@ Each entry links to the public advisory. Severity is the value published in the 
 
 ## References
 
-- [OWASP Top 10 for Large Language Model Applications](https://genai.owasp.org/llm-top-10/)
-- [OWASP API Security Top 10](https://owasp.org/API-Security/)
-- [OWASP MCP Top 10](https://owasp.org/www-project-mcp-top-10/)
+- [OWASP API7:2023 Server Side Request Forgery](https://owasp.org/API-Security/editions/2023/en/0xa7-server-side-request-forgery/)
+- [OWASP Top 10 A10:2021 Server Side Request Forgery](https://owasp.org/Top10/A10_2021-Server-Side_Request_Forgery_%28SSRF%29/)
 
 [Suggest a change on GitHub](https://github.com/OWASP/AI-Gateway-Security-Top-10/blob/main/2026/AIG05-2026-Gateway-SSRF.md)
