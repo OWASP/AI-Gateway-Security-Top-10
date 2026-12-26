@@ -12,8 +12,6 @@ tags: aigatewaytopten
 
 An **AI gateway** is any service that sits between AI applications and model providers and performs at least one of these functions: credential brokering, virtual key issuance, routing and fallback, budget and rate enforcement, guardrails, caching, logging and MCP tool brokering. Examples include LLM proxies, LLM routers, AI features of API gateways and MCP gateways.
 
-Risks that belong to the model itself, such as jailbreaks of model alignment, are covered by the [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/). Risks of MCP servers and clients are covered by the [OWASP MCP Top 10](https://owasp.org/www-project-mcp-top-10/). This list covers what is specific to the gateway layer.
-
 ## Selection Criteria
 
 1. **Gateway specific.** The risk arises from a function that AI gateways perform. The concentration of credentials and traffic in the gateway raises its impact.
@@ -24,10 +22,13 @@ Risks that belong to the model itself, such as jailbreaks of model alignment, ar
 
 The 2026 draft was built from published security advisories, read on 2026-12-25 and 2026-12-26:
 
-- [BerriAI/litellm](https://github.com/BerriAI/litellm/security) repository advisories (60 published).
-- [maximhq/bifrost](https://github.com/maximhq/bifrost/security) repository advisories (7 published).
-- [GitHub Advisory Database](https://github.com/advisories) entries for LiteLLM, Kong Gateway Enterprise and Kong AI Gateway, MLflow AI Gateway, IBM ContextForge MCP Gateway, New API and GitLab AI Gateway.
-- [GitLab AI Gateway patch releases](https://docs.gitlab.com/releases/patches/).
+- [LiteLLM security advisories](https://github.com/BerriAI/litellm/security/advisories)
+- [Bifrost security advisories](https://github.com/maximhq/bifrost/security/advisories)
+- [New API security advisories](https://github.com/QuantumNous/new-api/security/advisories)
+- [Kong Gateway and Kong AI Gateway advisories](https://github.com/advisories?query=Kong+Gateway) in the GitHub Advisory Database
+- [MLflow AI Gateway advisories](https://github.com/advisories?query=MLflow+AI+Gateway) in the GitHub Advisory Database
+- [IBM ContextForge MCP Gateway advisories](https://github.com/advisories?query=ContextForge) in the GitHub Advisory Database
+- [GitLab AI Gateway patch releases](https://docs.gitlab.com/releases/patches/)
 
 Every precedent cited on a risk page was checked against its advisory: identifier, affected product, severity and the behavior described. Severity marked unreviewed comes from an advisory that GitHub has not reviewed. Each precedent summary states the access the attack requires.
 
