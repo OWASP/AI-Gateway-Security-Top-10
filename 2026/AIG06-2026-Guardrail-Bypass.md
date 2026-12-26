@@ -88,8 +88,7 @@ Each entry links to the public advisory. Severity is the value published in the 
 
 ## References
 
-- [OWASP Top 10 for Large Language Model Applications](https://genai.owasp.org/llm-top-10/)
-- [OWASP API Security Top 10](https://owasp.org/API-Security/)
-- [OWASP MCP Top 10](https://owasp.org/www-project-mcp-top-10/)
+- [OWASP LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [OWASP MCP06:2025 Prompt Injection via Contextual Payloads](https://owasp.org/www-project-mcp-top-10/2025/MCP06-2025%E2%80%93Intent-Flow-Subversion)
 
 [Suggest a change on GitHub](https://github.com/OWASP/AI-Gateway-Security-Top-10/blob/main/2026/AIG06-2026-Guardrail-Bypass.md)
