@@ -82,8 +82,8 @@ Each entry links to the public advisory. Severity is the value published in the 
 
 ## References
 
-- [OWASP Top 10 for Large Language Model Applications](https://genai.owasp.org/llm-top-10/)
-- [OWASP API Security Top 10](https://owasp.org/API-Security/)
-- [OWASP MCP Top 10](https://owasp.org/www-project-mcp-top-10/)
+- [OWASP API1:2023 Broken Object Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)
+- [OWASP API5:2023 Broken Function Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/)
+- [OWASP MCP07:2025 Insufficient Authentication and Authorization](https://owasp.org/www-project-mcp-top-10/2025/MCP07-2025%E2%80%93Insufficient-Authentication%26Authorization)
 
 [Suggest a change on GitHub](https://github.com/OWASP/AI-Gateway-Security-Top-10/blob/main/2026/AIG03-2026-Model-Authorization-Bypass.md)
