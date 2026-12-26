@@ -14,7 +14,7 @@ tags: aigatewaytopten
 
 Gateways cache identity lookups (OIDC userinfo, key metadata), exact match responses and semantic matches keyed on embeddings to reduce latency and cost. A cache returns whatever is stored under a key, so the key must capture everything that makes a result specific to one caller.
 
-Cache Key Collision occurs when two different callers produce the same cache key. Keys built from token prefixes, keys built from the prompt alone and keys without the host, tenant and permission scope let an attacker inherit a cached identity and receive responses generated for someone else.
+Cache Key Collision occurs when a cache returns a stored result to a caller for whom it was not produced. This happens when the key leaves out an input that changes the result or the caller's right to it, such as the tenant, the host, the permission scope, or context the gateway adds on the server side (user identity, retrieved documents, tool results).
 
 ## Common Weaknesses
 
@@ -22,6 +22,8 @@ Cache Key Collision occurs when two different callers produce the same cache key
 - Response caches keyed only on the prompt and model, without team, user and permission scope.
 - Proxy caches that omit the request hostname and mix responses across virtual hosts and tenants.
 - Semantic caches shared across tenants with a similarity threshold that matches unrelated prompts.
+- Keys built by concatenating fields without a separator, so different field values produce the same key.
+- A cache lookup placed before authorization, model allow-list or quota checks, or a response stored before response guardrails scan it, so every hit skips those controls.
 
 ## Impact
 
@@ -31,11 +33,17 @@ Cache Key Collision occurs when two different callers produce the same cache key
 
 ## Is Your Gateway Vulnerable?
 
+List everything that can change a cached result: the request body, and everything the gateway adds or decides on the server side, such as tenant, team, user identity, permission scope, retrieved documents, tool results, and the model and provider credential it selects. Compare that list with the cache key.
+
 Your gateway is exposed if any of the following is true:
 
 - [ ] An identity cache uses a substring of a credential as its key.
-- [ ] Response cache keys leave out any of: tenant, team, user, permission scope.
+- [ ] An item on that list changes the result but is not in the key.
 - [ ] One cache serves several hosts, tenants and environments without including them in its key.
+- [ ] Key fields are joined without a separator before hashing.
+- [ ] A cache hit is returned before authorization, allow-list, quota or response guardrails run.
+
+An exact match cache that leaves out the user is not exposed when nothing outside the request body changes the result: a second caller who sends the same body receives the same answer without the cache. Confirm the cache is enabled in the deployed configuration before rating it.
 
 ## How to Prevent
 
@@ -47,10 +55,11 @@ Your gateway is exposed if any of the following is true:
 
 - Include tenant, team, user, host and permission scope in every response and semantic cache key. Make sharing across tenants an explicit opt in.
 - Set a semantic similarity threshold that rejects unrelated prompts. Test it with prompts that are close in wording but different in meaning.
+- Run authorization, allow-list and quota checks before the cache lookup, store only responses that passed guardrails, and separate key fields with a fixed delimiter before hashing.
 
 **Test for collisions**
 
-- Add tests that send identical prompts from different tenants and assert that no cached response crosses the boundary.
+- Send identical requests from callers that differ in one item of the list at a time (tenant, team, user, permission scope) and assert that no cached result crosses to a caller who would have received a different result.
 
 ## Example Attack Scenarios
 
@@ -60,7 +69,7 @@ JWT authentication is enabled and the userinfo cache is keyed on the first 20 ch
 
 ### Scenario 2: Shared exact cache
 
-Two teams ask the same question about a shared document. The second team receives the cached answer of the first team, which includes details only the first team was allowed to see.
+Both requests carry the same prompt, but the gateway adds each team's retrieved documents on the server side and leaves them out of the cache key. The second team receives the answer built from the first team's documents.
 
 ## Precedents
 
