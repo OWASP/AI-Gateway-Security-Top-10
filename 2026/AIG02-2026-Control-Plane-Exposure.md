@@ -116,8 +116,8 @@ Each entry links to the public advisory. Severity is the value published in the 
 
 ## References
 
-- [OWASP Top 10 for Large Language Model Applications](https://genai.owasp.org/llm-top-10/)
-- [OWASP API Security Top 10](https://owasp.org/API-Security/)
-- [OWASP MCP Top 10](https://owasp.org/www-project-mcp-top-10/)
+- [OWASP API2:2023 Broken Authentication](https://owasp.org/API-Security/editions/2023/en/0xa2-broken-authentication/)
+- [OWASP API5:2023 Broken Function Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/)
+- [OWASP API8:2023 Security Misconfiguration](https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/)
 
 [Suggest a change on GitHub](https://github.com/OWASP/AI-Gateway-Security-Top-10/blob/main/2026/AIG02-2026-Control-Plane-Exposure.md)
