@@ -35,7 +35,7 @@ Guardrail Bypass occurs when the safety and policy guardrails of a gateway fail 
 
 ### [AIG07:2026 Cache Key Collision](2026/AIG07-2026-Cache-Key-Collision)
 
-Cache Key Collision occurs when two different callers produce the same cache key in the gateway. An identity cache keyed on the first characters of a token lets a forged token inherit a cached administrator session. A response cache keyed on the prompt alone, without the tenant, user and host, serves the answer of one tenant to another.
+Cache Key Collision occurs when a cache returns a stored result to a caller for whom it was not produced, because the key leaves out an input that changes the result or the caller's right to it. An identity cache keyed on the first characters of a token lets a forged token inherit a cached administrator session. A response cache that leaves out the tenant, the host or context the gateway adds on the server side serves the answer of one caller to another.
 
 ### [AIG08:2026 Unauthorized Tool Execution](2026/AIG08-2026-Unauthorized-Tool-Execution)
 
