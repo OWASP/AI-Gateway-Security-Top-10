@@ -22,6 +22,7 @@ Cache Key Collision occurs when a cache returns a stored result to a caller for 
 - Response caches keyed only on the prompt and model, without team, user and permission scope.
 - Proxy caches that omit the request hostname and mix responses across virtual hosts and tenants.
 - Semantic caches shared across tenants with a similarity threshold that matches unrelated prompts.
+- Tenant scope read from a metadata field that some routes store under a different name, so on those routes the scope is empty and tenants share entries.
 - Keys built by concatenating fields without a separator, so different field values produce the same key.
 - A cache lookup placed before authorization, model allow-list or quota checks, or a response stored before response guardrails scan it, so every hit skips those controls.
 
@@ -41,6 +42,7 @@ Your gateway is exposed if any of the following is true:
 - [ ] An item on that list changes the result but is not in the key.
 - [ ] One cache serves several hosts, tenants and environments without including them in its key.
 - [ ] Key fields are joined without a separator before hashing.
+- [ ] A route reads or writes the cache when the tenant scope of the caller is missing.
 - [ ] A cache hit is returned before authorization, allow-list, quota or response guardrails run.
 
 An exact match cache that leaves out the user is not exposed when nothing outside the request body changes the result: a second caller who sends the same body receives the same answer without the cache. Confirm the cache is enabled in the deployed configuration before rating it.
@@ -54,6 +56,7 @@ An exact match cache that leaves out the user is not exposed when nothing outsid
 **Partition response caches**
 
 - Include tenant, team, user, host and permission scope in every response and semantic cache key. Make sharing across tenants an explicit opt in.
+- Take the scope from the authenticated key on every route. When the scope is missing, skip the cache.
 - Set a semantic similarity threshold that rejects unrelated prompts. Test it with prompts that are close in wording but different in meaning.
 - Run authorization, allow-list and quota checks before the cache lookup, store only responses that passed guardrails, and separate key fields with a fixed delimiter before hashing.
 
@@ -79,6 +82,7 @@ Each entry links to the public advisory. Severity is the value published in the 
 |---|---|---|---|
 | LiteLLM | [CVE-2026-35030 / GHSA-jjhc-v7c2-5hh6](https://github.com/BerriAI/litellm/security/advisories/GHSA-jjhc-v7c2-5hh6) | Critical | With JWT authentication enabled, the OIDC userinfo cache used `token[:20]` as its key. Tokens from the same signing algorithm share those characters, so an unauthenticated attacker could inherit the cached identity of a legitimate user. |
 | Kong Gateway Enterprise / Kong AI Gateway | [CVE-2026-92545 / GHSA-cfcv-hfxc-g2rj](https://github.com/advisories/GHSA-cfcv-hfxc-g2rj) | High | The `proxy-cache` and `proxy-cache-advanced` plugins omitted the request hostname from the cache key, so a response cached for one hostname could be served for another. |
+| LiteLLM | [CVE-2026-89032 / GHSA-237m-2qxv-ww7c](https://github.com/advisories/GHSA-237m-2qxv-ww7c) | High | A metadata key mismatch broke tenant isolation in the semantic cache on routes such as `/v1/responses` and `/bedrock/*`. A caller with a valid virtual key could send a similar prompt and read cached responses of other tenants. Cached tool calls could also be returned to a different caller, whose agent could execute them. |
 | LiteLLM | [GHSA-9g9p-q4rr-2ch5](https://github.com/BerriAI/litellm/security/advisories/GHSA-9g9p-q4rr-2ch5) | Medium | The exact response cache returned cached responses to callers on other teams. |
 
 ## Related Weaknesses
