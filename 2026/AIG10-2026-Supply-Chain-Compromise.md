@@ -33,7 +33,8 @@ Supply Chain Compromise occurs when an attacker inserts malicious code into an a
 
 Your gateway is exposed if any of the following is true:
 
-- [ ] Deployments reference packages and images by version tag instead of immutable digest with signature verification.
+- [ ] Gateway deployments use container images without pinning them to an immutable digest.
+- [ ] Gateway deployments skip image signature verification or accept signatures from untrusted signers.
 - [ ] Dependencies are not pinned by hash.
 - [ ] The gateway reaches arbitrary internet destinations.
 - [ ] Credentials in the gateway environment are long lived and broadly scoped.
@@ -42,7 +43,8 @@ Your gateway is exposed if any of the following is true:
 
 **Verify what you run**
 
-- Deploy images only by immutable SHA-256 digest after signature verification (Cosign). Pin Python and Node dependencies by hash.
+- Pin gateway images to an immutable SHA-256 digest. Before deployment, verify the signature for that digest against a trusted signing key or the expected signer identity and issuer (Cosign).
+- Pin Python and Node dependencies by hash.
 - Allow plugins only from an allowlist of hosts and verify their signatures.
 
 **Harden the pipeline**
@@ -79,6 +81,8 @@ Each entry links to the public advisory. Severity is the value published in the 
 
 ## References
 
+- [Kubernetes documentation: Container images](https://kubernetes.io/docs/concepts/containers/images/)
+- [Sigstore documentation: Verifying signatures](https://docs.sigstore.dev/cosign/verifying/verify/)
 - [OWASP LLM03:2025 Supply Chain](https://genai.owasp.org/llmrisk/llm032025-supply-chain/)
 - [OWASP MCP04:2025 Software Supply Chain Attacks and Dependency Tampering](https://owasp.org/www-project-mcp-top-10/2025/MCP04-2025%E2%80%93Software-Supply-Chain-Attacks%26Dependency-Tampering)
 - [OWASP Top 10 A08:2021 Software and Data Integrity Failures](https://owasp.org/Top10/A08_2021-Software_and_Data_Integrity_Failures/)
