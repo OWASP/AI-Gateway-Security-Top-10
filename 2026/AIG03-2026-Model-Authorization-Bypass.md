@@ -19,6 +19,7 @@ Model Authorization Bypass occurs in two cases. The gateway checks the identifie
 ## Common Weaknesses
 
 - Permission checks that run against the alias the caller sent while routing uses the resolved model.
+- Shared credential lookups that use a model identifier without checking the caller's tenant permissions.
 - A field that the key holder controls and that overrides the model list of the key.
 - Asynchronous task, file and batch endpoints that look up objects by ID without checking the owner.
 - Trust in OAuth and JWT issuers that the caller configured, which lets the caller mint identities for other users.
@@ -34,6 +35,7 @@ Model Authorization Bypass occurs in two cases. The gateway checks the identifie
 Your gateway is exposed if any of the following is true:
 
 - [ ] Authorization runs on the model name in the request instead of the canonical model and deployment after alias resolution.
+- [ ] The gateway retrieves upstream credentials from a shared store before confirming that the caller's tenant has permission to use them for the resolved model.
 - [ ] Lookups for tasks, batches, files and generations use only the object ID.
 - [ ] A user without the admin role edits a setting on their own key that changes which models the key reaches.
 - [ ] A user configures which token issuers the gateway trusts for resources they create.
@@ -43,6 +45,7 @@ Your gateway is exposed if any of the following is true:
 **Authorize after resolution**
 
 - Resolve aliases, wildcards and fallbacks to canonical model and deployment IDs. Then check the grant of the caller against every model in the chain.
+- Before retrieving upstream credentials, verify that the caller's tenant is authorized to use those credentials for the resolved model. Deny the request if the gateway cannot verify that grant.
 - Treat key model lists and team model lists as admin only fields.
 
 **Scope every object**
@@ -69,6 +72,7 @@ Each entry links to the public advisory. Severity is the value published in the 
 
 | Product | Advisory | Severity | Summary |
 |---|---|---|---|
+| Red Hat OpenShift AI | [CVE-2026-117574](https://access.redhat.com/security/cve/CVE-2026-117574) / [GHSA-4c29-j43w-vg8g](https://github.com/advisories/GHSA-4c29-j43w-vg8g) | Important (Red Hat) | The `ai-gateway-payload-processing` component retrieved credentials from a shared store without checking the authenticated caller's tenant permissions. This let the caller make unauthorized requests using another tenant's provider credentials and consume that tenant's LLM quota. |
 | IBM ContextForge MCP Gateway | [CVE-2026-130568 / GHSA-vhqp-wm33-5gxm](https://github.com/advisories/GHSA-vhqp-wm33-5gxm) | High | Improper validation of the OAuth token issuers a virtual server trusts. An authenticated user could impersonate other users, including the platform administrator, run administrative operations and use the stored upstream credentials of another user. |
 | New API | [CVE-2026-30886 / GHSA-f35r-v9x5-r8mc](https://github.com/advisories/GHSA-f35r-v9x5-r8mc) | Medium | IDOR in `GET /v1/videos/:task_id/content`. The handler fetched tasks by `task_id` alone, so any authenticated user could download the generated video of another user. |
 | LiteLLM | [GHSA-jq5f-ffpw-xj7v](https://github.com/BerriAI/litellm/security/advisories/GHSA-jq5f-ffpw-xj7v) | Medium | Users without the admin role could bypass the model list of a key by setting the config field of the key. |
